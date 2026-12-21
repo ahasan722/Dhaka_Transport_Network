@@ -152,3 +152,30 @@ a:hover { text-decoration-color: var(--ink); }
   .legend { font-size: 11.5px; padding: 6px 8px; max-width: 200px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* version 2: overview, commute, hubs, motion */
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.panel-body .bar-fill, .panel-body .seg-fill { transform-origin: left center; animation: grow 700ms cubic-bezier(.2,.7,.2,1) both; }
+.panel-body .strip .st, .panel-body .dumbbell .db { animation: rise 500ms ease both; }
+.bar-row.static { cursor: default; }
+.bar-row.static:hover { background: none; }
+.bar-line.wide { grid-template-columns: 44px 1fr 118px; }
+.stack-row { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; max-width: 400px; }
+.stack-key { font-size: 12.5px; color: var(--ink-3); }
+.stack { display: flex; height: 26px; gap: 2px; }
+.seg-fill { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 2px; overflow: hidden; }
+.key.wrap { gap: 4px 12px; }
+.sq { width: 10px; height: 10px; display: inline-block; }
+.race { max-width: 400px; }
+.race-row { display: grid; grid-template-columns: 70px 1fr 62px; align-items: center; gap: 10px; padding: 9px 0; }
+.race-name { font-size: 14px; }
+.race-track { position: relative; height: 8px; background: #eceef0; }
+.race-fill { position: absolute; left: 0; top: 0; bottom: 0; }
+.race-dot { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #fff; transform: translate(-50%, -50%); }
+.race-val { font-size: 13.5px; font-variant-numeric: tabular-nums; text-align: right; font-weight: 500; }
+.race-clock { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.plain.single { columns: 1; }
+.panel h3 .dot { vertical-align: 1px; }
+.facts td .dot { vertical-align: -1px; }
+@media (prefers-reduced-motion: reduce) { .panel-body .bar-fill, .panel-body .seg-fill, .panel-body .strip .st, .panel-body .dumbbell .db { animation: none; } }

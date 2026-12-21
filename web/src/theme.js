@@ -42,10 +42,34 @@ export const CORP = {
   DSCC: { label: "Dhaka South", short: "South" },
 };
 
+export const HUB = {
+  airport: { label: "Airport", color: "#CC79A7" },
+  bus_terminal: { label: "Bus terminal", color: "#0072B2" },
+  rail: { label: "Railway station", color: "#3b3b3b" },
+  launch: { label: "Launch terminal", color: "#56B4E9" },
+  metro: { label: "Metro station", color: "#D55E00" },
+};
+
+// Trip shares by mode: JICA household survey, 2009, as published by DTCA.
+export const MODE_SHARE = [
+  { mode: "Rickshaw", pct: 38.3, color: "#E69F00" },
+  { mode: "Public bus", pct: 28.3, color: "#0072B2" },
+  { mode: "Walk", pct: 19.8, color: "#009E73" },
+  { mode: "CNG auto-rickshaw", pct: 6.6, color: "#56B4E9" },
+  { mode: "Car", pct: 5.1, color: "#CC79A7" },
+  { mode: "Private bus", pct: 1.8, color: "#D55E00" },
+];
+
+// Uttara North to Motijheel, minutes.
+export const TRIP = { metroMin: 38, roadMin: 105 };
+
 export const VIEWS = [
+  { id: "overview", label: "Overview", color: "#16191d" },
   { id: "roads", label: "Road types", color: "#ae017e" },
   { id: "metro", label: "Metro rail", color: MODE.metro },
   { id: "bus", label: "Bus routes", color: MODE.bus },
+  { id: "commute", label: "Commute time", color: "#E69F00" },
+  { id: "hubs", label: "Terminals and hubs", color: "#CC79A7" },
   { id: "stands", label: "CNG and rickshaw stands", color: MODE.stand },
   { id: "rail", label: "Rail and boats", color: MODE.rail },
   { id: "jam", label: "Traffic jam", color: MODE.jam },
@@ -59,4 +83,18 @@ export function distanceM(a, b) {
   const dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+// Position along a polyline: returns a function of the fraction travelled (0 to 1).
+export function along(coords) {
+  const cum = [0];
+  for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + distanceM(coords[i - 1], coords[i]));
+  const total = cum[cum.length - 1];
+  return (f) => {
+    const d = Math.max(0, Math.min(1, f)) * total;
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < d) i++;
+    const t = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+    return [coords[i - 1][0] + (coords[i][0] - coords[i - 1][0]) * t, coords[i - 1][1] + (coords[i][1] - coords[i - 1][1]) * t];
+  };
 }

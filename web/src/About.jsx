@@ -39,6 +39,12 @@ export default function About({ onClose, osmDate }) {
           <dd>
             JICA, Dhaka Urban Transport Network Development Study (DHUTS), final report, table 23.2-1. The report was published in 2010; the table does not state the year of the counts.
           </dd>
+          <dt>Commute time and trip shares</dt>
+          <dd>
+            Metro run time of 38 minutes and the 10-minute spacing used for the moving trains: Dhaka Tribune, November 2023. Road time
+            of 105 minutes: MRT Line 6 project documents as reported by The Business Standard. Trip shares by mode: JICA report,
+            phase I, 2009, as published by DTCA.
+          </dd>
           <dt>Congestion spread</dt>
           <dd>
             Sarker, Sakib and Nower (2025), Identification of Traffic Bottlenecks in Central Dhaka Through Spreading Graph-Based

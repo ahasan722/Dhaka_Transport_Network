@@ -10,6 +10,9 @@ This is an independent learning project and not an official product of any agenc
 
 | View | What it shows |
 |---|---|
+| Overview | Share of road length by class, water and park share of area, terminals and stations |
+| Commute time | Uttara North to Motijheel by metro (38 min) and by road (105 min), animated; trip shares by mode; metro first and last trains |
+| Terminals and hubs | Airports, the four main bus terminals, railway stations, launch terminal, metro stations |
 | Road types | Every mapped road coloured by class, with km per class for each corporation, flyovers and bridges |
 | Metro rail | MRT Line 6 with all 16 open stations, Kamalapur and MRT Line 5 under construction, and the BRTA bus routes within 400 m of each station |
 | Bus routes | 111 BRTA city routes drawn along main roads, road segments weighted by the number of routes, route search |
@@ -25,6 +28,7 @@ This is an independent learning project and not an official product of any agenc
 | City corporation outlines | geoBoundaries ADM3 thana polygons (BBS / OCHA), 20 thanas joined for DNCC and 21 for DSCC | CC BY 4.0, outlines approximate |
 | Bus routes and stoppages | BRTA Dhaka Metro bus fare chart, effective 22 September 2026, transcribed in [dhaka-transit-navigator](https://github.com/gnShawon-git/dhaka-transit-navigator) | Path between stoppages is routed, approximate |
 | Intersection traffic volume | JICA, Dhaka Urban Transport Network Development Study (DHUTS), final report, table 23.2-1 | Report of 2010 |
+| Commute time and trip shares | Dhaka Tribune (metro run time), The Business Standard (road time from MRT Line 6 project documents), JICA 2009 via DTCA (trip shares) | Figures as reported |
 | Congestion spread scores | Sarker, Sakib and Nower (2025), VEHITS 2025, doi:10.5220/0013296200003941 | Google Maps traffic snapshots, Jan to Mar 2024 |
 
 ## Repository layout
@@ -38,6 +42,9 @@ web/
   src/                React + MapLibre GL + D3 application
   public/data/        generated layers (GeoJSON / JSON)
   public/glyphs/      map label font (Barlow Semi Condensed)
+notebook/
+  dhaka_metro_vs_road_gif.ipynb   builds the metro and road GIF from the published layers
+  linkedin_post.md
 .github/workflows/
   fetch-osm.yml       runs fetch_osm.sh and stores the extract on the osm-raw branch
   deploy.yml          builds web/ and publishes it to GitHub Pages

@@ -429,6 +429,53 @@ def main():
         {"type": "Feature", "properties": {"t": "runway"}, "geometry": rnd(runways)},
     ]))
 
+    # ------------------------------------------------- land cover and hubs
+    water_all = unary_union([transform(to_m, g).buffer(0) for k, n, g in rd.areas if k == "water"])
+    park_all = unary_union([transform(to_m, g).buffer(0) for k, n, g in rd.areas if k == "park"])
+    cover = {c: {"water_km2": round(water_all.intersection(g).area / 1e6, 2),
+                 "park_km2": round(park_all.intersection(g).area / 1e6, 2)} for c, g in corp_m.items()}
+
+    hubs = []
+
+    def hub(kind, name, x, y, **more):
+        c = corp_of(x, y)
+        if c:
+            hubs.append({"type": "Feature", "properties": {"t": kind, "n": name, "corp": c, **more},
+                         "geometry": {"type": "Point", "coordinates": [round(x, 5), round(y, 5)]}})
+
+    for k, n, g in rd.areas:
+        if k == "airport" and n:
+            hub("airport", n, g.centroid.x, g.centroid.y)
+    terminals = {"Gabtoli Bus station": "Gabtoli Bus Terminal",
+                 "Mohakhali Inter District Bus Terminal": "Mohakhali Bus Terminal",
+                 "Sayedabad Bus Terminal": "Sayedabad Bus Terminal",
+                 "BRTC CBS-2 Bus Terminal": "Fulbaria Bus Terminal"}
+    done = set()
+    for x, y, t in rd.points:
+        if t.get("amenity") == "bus_station":
+            for key, label in terminals.items():
+                if (name_of(t) or "").startswith(key) and label not in done:
+                    done.add(label)
+                    hub("bus_terminal", label, x, y)
+    for f in pts["rail_station"]:
+        hub("rail", f["properties"]["n"], *f["geometry"]["coordinates"])
+    for f in pts["ghat"]:
+        if f["properties"].get("n") == "Sadar Ghat":
+            hub("launch", "Sadarghat Launch Terminal", *f["geometry"]["coordinates"])
+    for st in stations:
+        hub("metro", st["name"], *st["p"], open=st["open"])
+    write("hubs.json", fc(hubs))
+
+    # road path between the two ends of MRT Line 6, for the travel-time comparison
+    a, b = (next(s for s in stations if s["name"] == n)["p"] for n in ("Uttara North", "Motijheel"))
+    na, nb = (main_nodes[tree.query(to_m(*p))[1]] for p in (a, b))
+    road_path = nx.shortest_path(G, na, nb, weight="w")
+    road_line = LineString([npos[n] for n in road_path])
+    write("commute.json", {"road": rnd(transform(to_ll, road_line.simplify(3)))["coordinates"], "road_km": km(road_line.length),
+                           "metro": rnd(transform(to_ll, l6.simplify(1)))["coordinates"] if north["p"][1] > 23.86 and
+                           Point(l6.coords[0]).distance(Point(to_m(*north["p"]))) < 500
+                           else rnd(transform(to_ll, LineString(list(l6.coords)[::-1]).simplify(1)))["coordinates"]})
+
     # ---------------------------------------------------------------- summary
     info = (ROOT / "raw" / "fileinfo.txt")
     osm_date = None
@@ -437,7 +484,8 @@ def main():
             if "Last:" in ln:
                 osm_date = ln.split("Last:")[1].strip()[:10]
     summary = {
-        "osm_date": osm_date, "area_km2": area_km2,
+        "osm_date": osm_date, "area_km2": area_km2, "cover": cover,
+        "hubs": dict(Counter(f["properties"]["t"] for f in hubs)),
         "road_km": {c: {k: km(stats[c][k]) for k in MAJOR + ("local",)} for c in corp_m},
         "elevated_km": {c: km(extra[c]["elevated"]) for c in corp_m},
         "oneway_km": {c: km(extra[c]["oneway"]) for c in corp_m},

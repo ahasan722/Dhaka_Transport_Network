@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
-import { ROAD_CLASSES, LOCAL_COLOR, MODE, BUS_RAMP, JAM_RAMP, CORP, fmt } from "./theme.js";
+import { ROAD_CLASSES, LOCAL_COLOR, MODE, BUS_RAMP, JAM_RAMP, CORP, HUB, TRIP, along, fmt } from "./theme.js";
 
 const BASE = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}`;
 const url = (f) => `${BASE}data/${f}`;
@@ -21,8 +21,11 @@ const greys = classMatch(
 
 // Layers shown per view (base layers are always on).
 const VIEW_LAYERS = {
+  overview: ["roads-building", "metro-thin", "hubs", "hub-label"],
   roads: ["roads-building"],
-  metro: ["metro-build", "metro-case", "metro-line", "metro-st", "metro-label", "bus-stops-ctx"],
+  commute: ["race-road", "metro-case", "metro-line", "metro-st", "race-dots", "race-label"],
+  hubs: ["metro-thin", "rail-strong", "rail-ties", "hubs", "hub-label"],
+  metro: ["metro-build", "metro-case", "metro-line", "metro-st", "metro-label", "bus-stops-ctx", "trains"],
   bus: ["bus-corridors", "route-case", "route-line", "bus-stops", "bus-stop-label", "route-stops", "bus-stations", "metro-thin"],
   stands: ["stands", "stand-label"],
   rail: ["rail-strong", "rail-ties", "crossings", "rail-st", "rail-st-label", "ghats", "ghat-label", "metro-thin"],
@@ -52,6 +55,10 @@ function buildStyle() {
       stands: src("pt_stand.json"),
       railSt: src("pt_rail_station.json"),
       ghats: src("pt_ghat.json"),
+      hubs: src("hubs.json"),
+      trains: { type: "geojson", data: empty },
+      raceRoad: { type: "geojson", data: empty },
+      raceDots: { type: "geojson", data: empty },
       metroLines: { type: "geojson", data: empty },
       metroSt: { type: "geojson", data: empty },
       busStops: { type: "geojson", data: empty },
@@ -148,6 +155,20 @@ function buildStyle() {
         },
       },
       { id: "metro-st", type: "circle", source: "metroSt", paint: { "circle-radius": ["case", ["boolean", ["feature-state", "on"], false], 8, 5.5], "circle-color": "#ffffff", "circle-stroke-color": ["case", ["get", "open"], MODE.metro, "#8d949c"], "circle-stroke-width": 2.6 } },
+      { id: "race-road", type: "line", source: "raceRoad", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MODE.bus, "line-width": zoomWidth(3), "line-offset": ["interpolate", ["linear"], ["zoom"], 10, 4, 14, 9] } },
+      { id: "trains", type: "circle", source: "trains", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 4, 14, 8], "circle-color": "#111111", "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.6 } },
+      {
+        id: "hubs", type: "circle", source: "hubs",
+        paint: {
+          "circle-radius": ["match", ["get", "t"], "metro", 4.5, "airport", 9, 7],
+          "circle-color": ["match", ["get", "t"], "airport", "#CC79A7", "bus_terminal", "#0072B2", "rail", "#3b3b3b", "launch", "#56B4E9", "metro", "#D55E00", "#8d949c"],
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.8,
+        },
+      },
+      {
+        id: "race-dots", type: "circle", source: "raceDots",
+        paint: { "circle-radius": 9, "circle-color": ["match", ["get", "m"], "metro", MODE.metro, MODE.bus], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
+      },
       { id: "mask", type: "fill", source: "boundaries", filter: ["==", ["get", "corp"], "none"], paint: { "fill-color": "#ffffff", "fill-opacity": 0.8 } },
       { id: "city-line", type: "line", source: "boundaries", paint: { "line-color": "#4b5563", "line-width": 1.3, "line-dasharray": [3, 2] } },
       {
@@ -172,12 +193,15 @@ function buildStyle() {
         ["rail-st-label", "railSt", 10, 1],
         ["bus-stop-label", "busStops", 12.2, 0.9],
         ["jam-label", "dhuts", 11, 1.2],
+        ["hub-label", "hubs", 9, 1],
+        ["race-label", "raceDots", 9, 1.2],
       ].map(([id, source, minzoom, off]) => ({
         id, type: "symbol", source, minzoom,
         layout: {
           "text-field": ["coalesce", ["get", "n"], ""], "text-font": FONT_BOLD, "text-size": 12,
           "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": off, "text-justify": "auto",
           ...(id === "bus-stop-label" ? { "symbol-sort-key": ["-", 0, ["get", "r"]] } : {}),
+          ...(id === "race-label" ? { "text-allow-overlap": true, "text-size": 13.5 } : {}),
         },
         paint: { "text-color": "#1f2937", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
       })),
@@ -194,6 +218,8 @@ function buildStyle() {
 }
 
 const TIP_LAYERS = {
+  hubs: (p) => [p.n, HUB[p.t]?.label + (p.t === "metro" && !p.open ? ", under construction" : "")],
+  trains: () => ["Metro train", "Shown from the timetable run time, not live"],
   "metro-st": (p) => [p.n, p.open ? `Station ${p.no} of MRT Line 6` : "Under construction"],
   "bus-stops": (p) => [p.n, `${p.r} BRTA routes stop here`],
   "route-stops": (p) => [p.n, ""],
@@ -208,7 +234,7 @@ const TIP_LAYERS = {
   "roads-major": (p) => [p.n || "Unnamed road", (ROAD_CLASSES.find((c) => c.id === p.c)?.label || "") + (p.e ? ", flyover or bridge" : "")],
 };
 
-export default function MapView({ view, corp, sel, select, focus, data, tomtomKey }) {
+export default function MapView({ view, corp, sel, select, focus, data, race, tomtomKey }) {
   const el = useRef(null);
   const mapRef = useRef(null);
   const bounds = useRef({});
@@ -309,6 +335,7 @@ export default function MapView({ view, corp, sel, select, focus, data, tomtomKe
       type: "FeatureCollection",
       features: data.jam.dhuts.map((d, i) => ({ ...point(d.p, { n: d.name, am: d.am, pm: d.pm, peak: Math.max(d.am, d.pm), corp: d.corp }), id: i + 1 })),
     });
+    map.getSource("raceRoad").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: data.commute.road } });
     map.getSource("vehits").setData({
       type: "FeatureCollection",
       features: data.jam.vehits.map((d) => point(d.p, { n: d.name, cost: d.cost, bottleneck: d.bottleneck })),
@@ -322,23 +349,27 @@ export default function MapView({ view, corp, sel, select, focus, data, tomtomKe
     const on = new Set(VIEW_LAYERS[view]);
     ALL_VIEW_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on.has(id) ? "visible" : "none"));
     map.setLayoutProperty("rail-base", "visibility", view === "rail" ? "none" : "visible");
-    map.setPaintProperty("roads-local", "line-color", view === "roads" ? LOCAL_COLOR : "#e3e6e9");
+    const coloured = view === "roads" || view === "overview";
+    map.setPaintProperty("roads-local", "line-color", coloured ? LOCAL_COLOR : "#e3e6e9");
+    map.setPaintProperty("water", "fill-color", view === "overview" ? "#7fbbe3" : "#cfe2f0");
+    map.setPaintProperty("river", "line-color", view === "overview" ? "#7fbbe3" : "#cfe2f0");
+    map.setPaintProperty("park", "fill-color", view === "overview" ? "#a6d38a" : "#e4efdc");
   }, [ready, view]);
 
   // Road colouring and class filter.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready) return;
-    if (view !== "roads") {
+    if (view !== "roads" && view !== "overview") {
       map.setPaintProperty("roads-major", "line-color", greys);
       map.setPaintProperty("roads-major", "line-opacity", view === "bus" ? 0.55 : 1);
       return;
     }
-    const pick = sel.roadClass;
+    const pick = view === "roads" ? sel.roadClass : null;
     const inCity = classMatch(ROAD_CLASSES.map((c) => [c.id, !pick || pick === c.id ? c.color : "#d9dde1"]), "#d9dde1");
     const colour = ["case", ["==", ["get", "k"], 1], inCity, "#c6cacf"];
     map.setPaintProperty("roads-major", "line-opacity", 1);
-    map.setPaintProperty("roads-major", "line-color", sel.elevated ? ["case", ["all", ["==", ["get", "e"], 1], ["==", ["get", "k"], 1]], "#111111", "#d9dde1"] : colour);
+    map.setPaintProperty("roads-major", "line-color", view === "roads" && sel.elevated ? ["case", ["all", ["==", ["get", "e"], 1], ["==", ["get", "k"], 1]], "#111111", "#d9dde1"] : colour);
   }, [ready, view, sel.roadClass, sel.elevated]);
 
   // City corporation focus.
@@ -351,6 +382,62 @@ export default function MapView({ view, corp, sel, select, focus, data, tomtomKe
     const b = bounds.current[corp];
     if (b) map.fitBounds(b, { padding: 36, duration: reduceMotion ? 0 : 700 });
   }, [ready, corp]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready) return;
+    const parts = [];
+    if (corp !== "all") parts.push(["==", ["get", "corp"], corp]);
+    if (view === "overview") parts.push(["!=", ["get", "t"], "metro"]);
+    const f = parts.length ? ["all", ...parts] : null;
+    map.setFilter("hubs", f);
+    map.setFilter("hub-label", view === "hubs" ? ["all", ...parts, ["any", ["!=", ["get", "t"], "metro"], [">=", ["zoom"], 12.5]]] : f);
+  }, [ready, corp, view]);
+
+  // Metro trains: one second of animation is one minute of service.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !data || view !== "metro" || reduceMotion) {
+      if (ready) map.getSource("trains").setData(empty);
+      return;
+    }
+    const at = along(data.commute.metro);
+    const run = TRIP.metroMin, gap = 10;
+    let raf, last = 0;
+    const t0 = performance.now();
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      if (now - last < 50) return;
+      last = now;
+      const minutes = (now - t0) / 1000;
+      const feats = [];
+      for (let age = minutes % gap; age <= run; age += gap) {
+        feats.push(point(at(age / run), { dir: "south" }));
+        feats.push(point(at(1 - age / run), { dir: "north" }));
+      }
+      map.getSource("trains").setData({ type: "FeatureCollection", features: feats });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [ready, data, view]);
+
+  // Commute comparison markers.
+  const raceLines = useRef(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !data) return;
+    raceLines.current ||= { metro: along(data.commute.metro), road: along(data.commute.road) };
+    const t = view === "commute" ? race ?? 0 : null;
+    map.getSource("raceDots").setData(
+      t == null ? empty : {
+        type: "FeatureCollection",
+        features: [
+          point(raceLines.current.road(t / TRIP.roadMin), { m: "road", n: "By road" }),
+          point(raceLines.current.metro(t / TRIP.metroMin), { m: "metro", n: "By metro" }),
+        ],
+      }
+    );
+  }, [ready, data, view, race]);
 
   // Selections.
   useEffect(() => {
@@ -403,6 +490,29 @@ export default function MapView({ view, corp, sel, select, focus, data, tomtomKe
 }
 
 function Legend({ view, sel }) {
+  if (view === "overview" || view === "hubs") {
+    return (
+      <div className="legend">
+        {Object.entries(HUB).filter(([k]) => view === "hubs" || k !== "metro").map(([k, h]) => (
+          <p className="row" key={k}><span className="dot" style={{ background: h.color }} />{h.label}</p>
+        ))}
+        {view === "overview" && (
+          <>
+            <p className="row"><span className="dot" style={{ background: "#7fbbe3", borderRadius: 2 }} />Water</p>
+            <p className="row"><span className="dot" style={{ background: "#a6d38a", borderRadius: 2 }} />Park</p>
+          </>
+        )}
+      </div>
+    );
+  }
+  if (view === "commute") {
+    return (
+      <div className="legend">
+        <p className="row"><span className="bar" style={{ background: MODE.metro }} />MRT Line 6</p>
+        <p className="row"><span className="bar" style={{ background: MODE.bus }} />Road path between the same two points</p>
+      </div>
+    );
+  }
   if (view === "bus") {
     return (
       <div className="legend">
@@ -460,6 +570,7 @@ function Legend({ view, sel }) {
         <p className="row"><span className="bar" style={{ background: MODE.metro }} />MRT Line 6, open</p>
         <p className="row"><span className="bar dashed" style={{ color: MODE.metro }} />Under construction</p>
         <p className="row"><span className="dot" style={{ background: MODE.bus, opacity: 0.55 }} />BRTA bus stoppage</p>
+        <p className="row"><span className="dot" style={{ background: "#111" }} />Train, 1 second = 1 minute</p>
       </div>
     );
   }

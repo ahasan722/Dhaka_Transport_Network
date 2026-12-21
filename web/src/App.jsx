@@ -6,6 +6,9 @@ import BusPanel from "./panels/BusPanel.jsx";
 import StandsPanel from "./panels/StandsPanel.jsx";
 import RailPanel from "./panels/RailPanel.jsx";
 import JamPanel from "./panels/JamPanel.jsx";
+import OverviewPanel from "./panels/OverviewPanel.jsx";
+import CommutePanel from "./panels/CommutePanel.jsx";
+import HubsPanel from "./panels/HubsPanel.jsx";
 import About from "./About.jsx";
 import { VIEWS, distanceM } from "./theme.js";
 import { TOMTOM_KEY } from "./config.js";
@@ -18,11 +21,13 @@ const FILES = {
   stands: "pt_stand.json",
   railStations: "pt_rail_station.json",
   ghats: "pt_ghat.json",
+  hubs: "hubs.json",
+  commute: "commute.json",
 };
 
 function readHash() {
   const h = new URLSearchParams(window.location.hash.slice(1));
-  const view = VIEWS.some((v) => v.id === h.get("view")) ? h.get("view") : "roads";
+  const view = VIEWS.some((v) => v.id === h.get("view")) ? h.get("view") : "overview";
   const corp = ["DNCC", "DSCC"].includes(h.get("area")) ? h.get("area") : "all";
   return { view, corp };
 }
@@ -34,6 +39,7 @@ export default function App() {
   const [sel, setSel] = useState({});          // per-view selection
   const [focus, setFocus] = useState(null);    // { center, zoom } request for the map
   const [about, setAbout] = useState(false);
+  const [race, setRace] = useState(null);      // minutes elapsed in the commute comparison
 
   useEffect(() => {
     Promise.all(
@@ -76,8 +82,8 @@ export default function App() {
   const select = (patch) => setSel((s) => ({ ...s, ...patch }));
   const current = VIEWS.find((v) => v.id === view);
 
-  const panelProps = { data, corp, sel, select, setFocus, metroLinks };
-  const Panel = { roads: RoadsPanel, metro: MetroPanel, bus: BusPanel, stands: StandsPanel, rail: RailPanel, jam: JamPanel }[view];
+  const panelProps = { data, corp, sel, select, setFocus, metroLinks, race, setRace };
+  const Panel = { overview: OverviewPanel, commute: CommutePanel, hubs: HubsPanel, roads: RoadsPanel, metro: MetroPanel, bus: BusPanel, stands: StandsPanel, rail: RailPanel, jam: JamPanel }[view];
 
   return (
     <div className="app" style={{ "--accent": current.color }}>
@@ -109,13 +115,13 @@ export default function App() {
       </nav>
 
       <main className="map-wrap">
-        <MapView view={view} corp={corp} sel={sel} select={select} focus={focus} data={data} tomtomKey={TOMTOM_KEY} />
+        <MapView view={view} corp={corp} sel={sel} select={select} focus={focus} data={data} race={race} tomtomKey={TOMTOM_KEY} />
       </main>
 
       <aside className="panel" aria-live="polite">
         {failed && <p className="note">The data files could not be loaded. Reload the page to try again.</p>}
         {!data && !failed && <p className="note">Loading the network…</p>}
-        {data && <Panel {...panelProps} />}
+        {data && <div className="panel-body" key={view}><Panel {...panelProps} /></div>}
       </aside>
 
       {about && <About onClose={() => setAbout(false)} osmDate={data?.summary.osm_date} />}

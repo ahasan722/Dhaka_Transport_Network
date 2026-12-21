@@ -61,7 +61,10 @@ export default function MetroPanel({ data, corp, sel, select, setFocus, metroLin
           );
         })}
       </svg>
-      <p className="hint">Distance is along the track from {open[0].name}. Select a station to zoom to it.</p>
+      <p className="hint">
+        Distance is along the track from {open[0].name}. Select a station to zoom to it. The moving trains on the map use the 38-minute
+        run time and a 10-minute spacing; they are not live positions.
+      </p>
 
       <p className="source">
         Track and stations: OpenStreetMap, extract of {data.summary.osm_date}. Bus stoppages: BRTA Dhaka Metro fare chart, September 2026.
