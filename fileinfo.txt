@@ -1,0 +1,7 @@
+  Size: 26365112
+    Last: 2026-12-20T11:36:21Z
+  Number of changesets: 0
+  Number of nodes: 4085749
+  Number of ways: 887424
+  Number of relations: 670
+  Number of buffers: 6181 (avg 804 objects per buffer)
