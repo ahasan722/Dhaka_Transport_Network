@@ -476,6 +476,47 @@ def main():
                            Point(l6.coords[0]).distance(Point(to_m(*north["p"]))) < 500
                            else rnd(transform(to_ll, LineString(list(l6.coords)[::-1]).simplify(1)))["coordinates"]})
 
+    # ------------------------------------------------------- thana profile
+    from shapely.strtree import STRtree
+    th_polys = [transform(to_m, shape(f["geometry"]).buffer(0)) for f in th["features"]]
+    th_tree = STRtree(th_polys)
+    prof = [defaultdict(float) for _ in th_polys]
+    for wid, t, co in rd.roads:
+        cls = ROAD_CLASS.get(t["highway"])
+        if cls is None:
+            continue
+        line = LineString([to_m(c[1], c[2]) for c in co])
+        for i in th_tree.query(line):
+            part = line.intersection(th_polys[i]).length
+            if part > 0:
+                prof[i]["road"] += part
+                if cls != "local":
+                    prof[i]["main"] += part
+    route_lines = [(r["code"], LineString([to_m(*c) for c in r["line"]])) for r in routes]
+    crossing_pts = [Point(to_m(*f["geometry"]["coordinates"])) for f in pts["level_crossing"]]
+    stop_pts = [Point(to_m(*f["geometry"]["coordinates"])) for f in pts["bus_stop"]]
+    thanas = []
+    for i, f in enumerate(th["features"]):
+        poly = th_polys[i]
+        a = poly.area / 1e6
+        c = poly.representative_point()
+        lon, lat = to_ll(c.x, c.y)
+        thanas.append({"type": "Feature", "id": i + 1, "geometry": rnd(shape(f["geometry"])), "properties": {
+            "id": i + 1, "n": f["properties"]["thana"], "corp": f["properties"]["corporation"],
+            "area": round(a, 2), "road_km": km(prof[i]["road"]), "main_km": km(prof[i]["main"]),
+            "density": round(prof[i]["road"] / 1000 / a, 1),
+            "main_density": round(prof[i]["main"] / 1000 / a, 2),
+            "water": round(water_all.intersection(poly).area / 1e6 / a * 100, 1),
+            "bus": sum(1 for _, ln in route_lines if ln.intersects(poly)),
+            "crossings": sum(1 for p in crossing_pts if poly.contains(p)),
+            "metro": sum(1 for s in stations if s["open"] and poly.contains(Point(to_m(*s["p"])))),
+            "c": [round(lon, 5), round(lat, 5)]}})
+    write("thanas.json", fc(thanas))
+    rail_km = {c: km(sum(LineString([to_m(x[1], x[2]) for x in co]).intersection(g).length
+                         for wid, t, co in rd.rails if t.get("railway") == "rail" and t.get("service") is None))
+               for c, g in corp_m.items()}
+    metro_km = {c: km(l6.intersection(g).length) for c, g in corp_m.items()}
+
     # ---------------------------------------------------------------- summary
     info = (ROOT / "raw" / "fileinfo.txt")
     osm_date = None
@@ -484,7 +525,7 @@ def main():
             if "Last:" in ln:
                 osm_date = ln.split("Last:")[1].strip()[:10]
     summary = {
-        "osm_date": osm_date, "area_km2": area_km2, "cover": cover,
+        "osm_date": osm_date, "area_km2": area_km2, "cover": cover, "rail_km": rail_km, "metro_km": metro_km,
         "hubs": dict(Counter(f["properties"]["t"] for f in hubs)),
         "road_km": {c: {k: km(stats[c][k]) for k in MAJOR + ("local",)} for c in corp_m},
         "elevated_km": {c: km(extra[c]["elevated"]) for c in corp_m},

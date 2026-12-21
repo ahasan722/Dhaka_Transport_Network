@@ -179,3 +179,16 @@ a:hover { text-decoration-color: var(--ink); }
 .panel h3 .dot { vertical-align: 1px; }
 .facts td .dot { vertical-align: -1px; }
 @media (prefers-reduced-motion: reduce) { .panel-body .bar-fill, .panel-body .seg-fill, .panel-body .strip .st, .panel-body .dumbbell .db { animation: none; } }
+
+/* version 3: thana overview, loading state */
+.map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #eef0f2; color: var(--ink-2); font-family: var(--cond); font-size: 18px; z-index: 2; }
+.seg.small { display: inline-flex; margin-top: 14px; flex-wrap: wrap; }
+.seg.small button { padding: 5px 10px; font-size: 13px; }
+.bars.rank { max-height: 296px; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 6px; }
+.bars.rank .bar-row.one { grid-template-columns: 150px 1fr; padding: 3px 6px; }
+.bars.rank .bar-name em { font-style: normal; color: var(--ink-3); font-size: 12px; display: inline-block; width: 22px; font-variant-numeric: tabular-nums; }
+.bars.rank .bar-row.on { background: var(--ink); color: #fff; }
+.bars.rank .bar-row.on em { color: #c9ced4; }
+.ramp { display: flex; margin: 4px 0 20px; }
+.ramp span { width: 40px; height: 12px; position: relative; }
+.ramp em { position: absolute; right: 0; top: 14px; transform: translateX(50%); font-style: normal; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }

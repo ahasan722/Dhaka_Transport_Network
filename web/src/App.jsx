@@ -22,6 +22,7 @@ const FILES = {
   railStations: "pt_rail_station.json",
   ghats: "pt_ghat.json",
   hubs: "hubs.json",
+  thanas: "thanas.json",
   commute: "commute.json",
 };
 

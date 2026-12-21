@@ -10,7 +10,7 @@ This is an independent learning project and not an official product of any agenc
 
 | View | What it shows |
 |---|---|
-| Overview | Share of road length by class, water and park share of area, terminals and stations |
+| Overview | Thana map and ranking for road density, bus routes, water and main roads; length of each network; share of road length by class; water and parks; terminals and stations |
 | Commute time | Uttara North to Motijheel by metro (38 min) and by road (105 min), animated; trip shares by mode; metro first and last trains |
 | Terminals and hubs | Airports, the four main bus terminals, railway stations, launch terminal, metro stations |
 | Road types | Every mapped road coloured by class, with km per class for each corporation, flyovers and bridges |

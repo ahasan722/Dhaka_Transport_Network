@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
-import { ROAD_CLASSES, LOCAL_COLOR, MODE, BUS_RAMP, JAM_RAMP, CORP, HUB, TRIP, along, fmt } from "./theme.js";
+import { ROAD_CLASSES, LOCAL_COLOR, MODE, BUS_RAMP, JAM_RAMP, CORP, HUB, TRIP, METRICS, classBreaks, along, fmt } from "./theme.js";
 
 const BASE = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}`;
 const url = (f) => `${BASE}data/${f}`;
@@ -21,7 +21,7 @@ const greys = classMatch(
 
 // Layers shown per view (base layers are always on).
 const VIEW_LAYERS = {
-  overview: ["roads-building", "metro-thin", "hubs", "hub-label"],
+  overview: ["thana-fill", "thana-line", "thana-hi", "metro-thin", "hubs", "hub-label"],
   roads: ["roads-building"],
   commute: ["race-road", "metro-case", "metro-line", "metro-st", "race-dots", "race-label"],
   hubs: ["metro-thin", "rail-strong", "rail-ties", "hubs", "hub-label"],
@@ -39,6 +39,14 @@ function point(p, props) {
 
 function buildStyle() {
   const src = (f) => ({ type: "geojson", data: url(f), attribution: OSM });
+  const style = baseStyle(src);
+  style.layers.forEach((l) => {
+    if (ALL_VIEW_LAYERS.includes(l.id)) l.layout = { ...(l.layout || {}), visibility: "none" };
+  });
+  return style;
+}
+
+function baseStyle(src) {
   return {
     version: 8,
     glyphs: `${BASE}glyphs/{fontstack}/{range}.pbf`,
@@ -46,7 +54,8 @@ function buildStyle() {
       boundaries: src("boundaries.json"),
       context: src("context.json"),
       major: src("roads_major.json"),
-      local: src("roads_local.json"),
+      local: { type: "geojson", data: empty, attribution: OSM },
+      thanas: { type: "geojson", data: empty },
       rail: src("rail.json"),
       corridors: src("bus_corridors.json"),
       places: src("places.json"),
@@ -71,6 +80,7 @@ function buildStyle() {
     layers: [
       { id: "bg", type: "background", paint: { "background-color": "#eef0f2" } },
       { id: "city", type: "fill", source: "boundaries", paint: { "fill-color": "#ffffff" } },
+      { id: "thana-fill", type: "fill", source: "thanas", paint: { "fill-color": "#ffffff", "fill-opacity": 0.92 } },
       { id: "park", type: "fill", source: "context", filter: ["==", ["get", "t"], "park"], paint: { "fill-color": "#e4efdc" } },
       { id: "airport", type: "fill", source: "context", filter: ["==", ["get", "t"], "airport"], paint: { "fill-color": "#f0f1f3" } },
       { id: "runway", type: "line", source: "context", filter: ["==", ["get", "t"], "runway"], paint: { "line-color": "#d5d8dc", "line-width": zoomWidth(5) } },
@@ -89,6 +99,11 @@ function buildStyle() {
       {
         id: "roads-building", type: "line", source: "major", filter: ["==", ["get", "u"], 1],
         paint: { "line-color": "#6b7280", "line-width": zoomWidth(1.4), "line-dasharray": [2, 2] },
+      },
+      { id: "thana-line", type: "line", source: "thanas", paint: { "line-color": "#ffffff", "line-width": 1.2 } },
+      {
+        id: "thana-hi", type: "line", source: "thanas",
+        paint: { "line-color": "#111111", "line-width": ["case", ["boolean", ["feature-state", "on"], false], 2.6, 0] },
       },
       { id: "rail-base", type: "line", source: "rail", paint: { "line-color": "#b3b8be", "line-width": 1 } },
       { id: "rail-strong", type: "line", source: "rail", paint: { "line-color": MODE.rail, "line-width": zoomWidth(1.8) } },
@@ -218,6 +233,7 @@ function buildStyle() {
 }
 
 const TIP_LAYERS = {
+  "thana-fill": (p) => [`${p.n} thana`, `${fmt(p.density, 1)} km of road per km², ${p.bus} bus routes, ${fmt(p.water, 1)}% water`],
   hubs: (p) => [p.n, HUB[p.t]?.label + (p.t === "metro" && !p.open ? ", under construction" : "")],
   trains: () => ["Metro train", "Shown from the timetable run time, not live"],
   "metro-st": (p) => [p.n, p.open ? `Station ${p.no} of MRT Line 6` : "Under construction"],
@@ -239,6 +255,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
   const mapRef = useRef(null);
   const bounds = useRef({});
   const [ready, setReady] = useState(false);
+  const [painted, setPainted] = useState(false);
   const selectRef = useRef(select);
   selectRef.current = select;
 
@@ -267,7 +284,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
       const live = ids.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none");
       const pad = 4;
       const f = map.queryRenderedFeatures([[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]], { layers: live });
-      const order = (x) => ids.indexOf(x.layer.id);
+      const order = (x) => (x.layer.id === "thana-fill" ? 99 : ids.indexOf(x.layer.id));
       return f.sort((a, b) => order(a) - order(b))[0];
     };
     map.on("mousemove", (e) => {
@@ -294,6 +311,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
       if (f.layer.id === "metro-st") selectRef.current({ station: p.n });
       if (f.layer.id === "bus-stops") selectRef.current({ stop: p.id, route: null });
       if (f.layer.id === "jam-dhuts") selectRef.current({ hotspot: p.n });
+      if (f.layer.id === "thana-fill") selectRef.current({ thana: p.n });
     });
 
     map.on("load", () => {
@@ -312,6 +330,10 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
         map.getSource("corpLabels").setData({ type: "FeatureCollection", features: labels });
         setReady(true);
       });
+    });
+    map.once("idle", () => {
+      setPainted(true);
+      map.getSource("local")?.setData(url("roads_local.json"));   // heavy layer, fetched after first paint
     });
     const ro = new ResizeObserver(() => map.resize());
     ro.observe(el.current);
@@ -335,6 +357,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
       type: "FeatureCollection",
       features: data.jam.dhuts.map((d, i) => ({ ...point(d.p, { n: d.name, am: d.am, pm: d.pm, peak: Math.max(d.am, d.pm), corp: d.corp }), id: i + 1 })),
     });
+    map.getSource("thanas").setData(data.thanas);
     map.getSource("raceRoad").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: data.commute.road } });
     map.getSource("vehits").setData({
       type: "FeatureCollection",
@@ -349,34 +372,51 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
     const on = new Set(VIEW_LAYERS[view]);
     ALL_VIEW_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on.has(id) ? "visible" : "none"));
     map.setLayoutProperty("rail-base", "visibility", view === "rail" ? "none" : "visible");
-    const coloured = view === "roads" || view === "overview";
-    map.setPaintProperty("roads-local", "line-color", coloured ? LOCAL_COLOR : "#e3e6e9");
-    map.setPaintProperty("water", "fill-color", view === "overview" ? "#7fbbe3" : "#cfe2f0");
-    map.setPaintProperty("river", "line-color", view === "overview" ? "#7fbbe3" : "#cfe2f0");
-    map.setPaintProperty("park", "fill-color", view === "overview" ? "#a6d38a" : "#e4efdc");
+    map.setPaintProperty("roads-local", "line-color", view === "roads" ? LOCAL_COLOR : view === "overview" ? "rgba(255,255,255,0.55)" : "#e3e6e9");
+    map.setPaintProperty("water", "fill-color", view === "overview" ? "#9fd0f0" : "#cfe2f0");
+    map.setPaintProperty("river", "line-color", view === "overview" ? "#9fd0f0" : "#cfe2f0");
+    map.setLayoutProperty("park", "visibility", view === "overview" ? "none" : "visible");
+    map.setLayoutProperty("airport", "visibility", view === "overview" ? "none" : "visible");
   }, [ready, view]);
 
   // Road colouring and class filter.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready) return;
-    if (view !== "roads" && view !== "overview") {
+    if (view === "overview") {
+      map.setPaintProperty("roads-major", "line-color", "#ffffff");
+      map.setPaintProperty("roads-major", "line-opacity", 0.8);
+      return;
+    }
+    if (view !== "roads") {
       map.setPaintProperty("roads-major", "line-color", greys);
       map.setPaintProperty("roads-major", "line-opacity", view === "bus" ? 0.55 : 1);
       return;
     }
-    const pick = view === "roads" ? sel.roadClass : null;
+    const pick = sel.roadClass;
     const inCity = classMatch(ROAD_CLASSES.map((c) => [c.id, !pick || pick === c.id ? c.color : "#d9dde1"]), "#d9dde1");
     const colour = ["case", ["==", ["get", "k"], 1], inCity, "#c6cacf"];
     map.setPaintProperty("roads-major", "line-opacity", 1);
     map.setPaintProperty("roads-major", "line-color", view === "roads" && sel.elevated ? ["case", ["all", ["==", ["get", "e"], 1], ["==", ["get", "k"], 1]], "#111111", "#d9dde1"] : colour);
   }, [ready, view, sel.roadClass, sel.elevated]);
 
+  // Thana choropleth for the overview.
+  const metric = sel.metric || "density";
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !data) return;
+    const b = classBreaks(data.thanas.features.map((f) => f.properties[metric]));
+    const ramp = METRICS[metric].ramp;
+    map.setPaintProperty("thana-fill", "fill-color", ["step", ["get", metric], ramp[0], b[0], ramp[1], b[1], ramp[2], b[2], ramp[3], b[3], ramp[4]]);
+    data.thanas.features.forEach((f) => map.setFeatureState({ source: "thanas", id: f.id }, { on: view === "overview" && f.properties.n === sel.thana }));
+  }, [ready, data, metric, sel.thana, view]);
+
   // City corporation focus.
   useEffect(() => {
     const map = mapRef.current;
     if (!ready) return;
     map.setFilter("mask", ["==", ["get", "corp"], corp === "all" ? "none" : corp === "DNCC" ? "DSCC" : "DNCC"]);
+    map.setFilter("thana-fill", corp === "all" ? null : ["==", ["get", "corp"], corp]);
     const pointLayers = ["crossings", "bus-stations", "stands", "ghats", "rail-st", "jam-dhuts", "bus-stops", "stand-label", "ghat-label", "rail-st-label", "jam-label", "bus-stop-label"];
     pointLayers.forEach((id) => map.setFilter(id, corp === "all" ? null : ["==", ["get", "corp"], corp]));
     const b = bounds.current[corp];
@@ -484,13 +524,32 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
   return (
     <>
       <div ref={el} className="map" role="application" aria-label="Map of the Dhaka transport network" />
-      <Legend view={view} sel={sel} />
+      {!painted && <div className="map-loading" role="status">Loading the map…</div>}
+      <Legend view={view} sel={sel} data={data} />
     </>
   );
 }
 
-function Legend({ view, sel }) {
-  if (view === "overview" || view === "hubs") {
+function Legend({ view, sel, data }) {
+  if (view === "overview" && data) {
+    const m = sel.metric || "density";
+    const b = classBreaks(data.thanas.features.map((f) => f.properties[m]));
+    const d = METRICS[m].d;
+    return (
+      <div className="legend">
+        <p>{METRICS[m].label} by thana: {METRICS[m].unit}</p>
+        <div className="ramp">
+          {METRICS[m].ramp.map((c, i) => (
+            <span key={c} style={{ background: c }}><em>{i < 4 ? fmt(b[i], d) : ""}</em></span>
+          ))}
+        </div>
+        {Object.entries(HUB).filter(([k]) => k !== "metro").map(([k, h]) => (
+          <p className="row" key={k}><span className="dot" style={{ background: h.color }} />{h.label}</p>
+        ))}
+      </div>
+    );
+  }
+  if (view === "hubs") {
     return (
       <div className="legend">
         {Object.entries(HUB).filter(([k]) => view === "hubs" || k !== "metro").map(([k, h]) => (

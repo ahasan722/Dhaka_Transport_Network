@@ -1,3 +1,4 @@
+import { quantile } from "d3";
 // Colour and naming choices shared by the map and the charts.
 
 // Road hierarchy: ColorBrewer RdPu, darkest for the highest class.
@@ -97,4 +98,23 @@ export function along(coords) {
     const t = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
     return [coords[i - 1][0] + (coords[i][0] - coords[i - 1][0]) * t, coords[i - 1][1] + (coords[i][1] - coords[i - 1][1]) * t];
   };
+}
+
+// Thana indicators for the overview map. Ramps are ColorBrewer sequential schemes.
+export const METRICS = {
+  density: { label: "Road density", unit: "km of road per km²", d: 1, ramp: ["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"] },
+  bus: { label: "Bus routes", unit: "BRTA routes passing through", d: 0, ramp: ["#feebe2", "#fbb4b9", "#f768a1", "#c51b8a", "#7a0177"] },
+  water: { label: "Water", unit: "% of area under water", d: 1, ramp: ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"] },
+  main_density: { label: "Main roads", unit: "km of main road per km²", d: 1, ramp: ["#ffffd4", "#fed98e", "#fe9929", "#d95f0e", "#993404"] },
+};
+
+// Four quantile breaks giving five classes.
+export function classBreaks(values) {
+  const v = [...values].sort((a, b) => a - b);
+  const b = [0.2, 0.4, 0.6, 0.8].map((q) => quantile(v, q));
+  return b.map((x, i) => (i > 0 && x <= b[i - 1] ? b[i - 1] + 1e-6 : x));
+}
+export function classColor(metric, breaks, value) {
+  const i = breaks.findIndex((b) => value < b);
+  return METRICS[metric].ramp[i === -1 ? 4 : i];
 }
