@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
+import { Icon, MAP_ICONS, badgeUrl } from "./icons.jsx";
 import { ROAD_CLASSES, LOCAL_COLOR, MODE, BUS_RAMP, JAM_RAMP, CORP, HUB, TRIP, METRICS, classBreaks, along, fmt } from "./theme.js";
 
 const BASE = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "")}`;
@@ -25,13 +26,41 @@ const VIEW_LAYERS = {
   roads: ["roads-building"],
   commute: ["race-road", "metro-case", "metro-line", "metro-st", "race-dots", "race-label"],
   hubs: ["metro-thin", "rail-strong", "rail-ties", "hubs", "hub-label"],
-  metro: ["metro-build", "metro-case", "metro-line", "metro-st", "metro-label", "bus-stops-ctx", "trains"],
+  metro: ["metro-build", "metro-case", "metro-line", "metro-st", "metro-icon", "metro-label", "bus-stops-ctx", "trains"],
   bus: ["bus-corridors", "route-case", "route-line", "bus-stops", "bus-stop-label", "route-stops", "bus-stations", "metro-thin"],
   stands: ["stands", "stand-label"],
-  rail: ["rail-strong", "rail-ties", "crossings", "rail-st", "rail-st-label", "ghats", "ghat-label", "metro-thin"],
+  rail: ["rail-strong", "rail-ties", "crossings", "rail-icon", "rail-st-label", "ghat-icon", "ghat-label", "metro-thin"],
   jam: ["live", "crossings", "jam-dhuts", "jam-vehits", "jam-label", "metro-thin"],
 };
 const ALL_VIEW_LAYERS = [...new Set(Object.values(VIEW_LAYERS).flat())];
+
+const ICON_LAYERS = [
+  { id: "ghat-icon", source: "ghats", image: "hub-launch", size: 0.62 },
+  { id: "rail-icon", source: "railSt", image: "hub-rail", size: 0.85 },
+  { id: "metro-icon", source: "metroSt", image: ["case", ["get", "open"], "hub-metro", "hub-metro-off"], size: ["interpolate", ["linear"], ["zoom"], 10, 0.55, 14, 0.9] },
+  {
+    id: "hubs", source: "hubs",
+    image: ["case", ["all", ["==", ["get", "t"], "metro"], ["==", ["get", "open"], false]], "hub-metro-off", ["concat", "hub-", ["get", "t"]]],
+    size: ["match", ["get", "t"], "airport", 1.05, "metro", 0.58, 0.85],
+    sort: ["match", ["get", "t"], "airport", 3, "metro", 0, 2],
+  },
+];
+
+async function addIcons(map) {
+  await Promise.all(MAP_ICONS.map(async ([name, type, color]) => {
+    const img = new Image(64, 64);
+    img.src = badgeUrl(type, color, 64);
+    await img.decode();
+    if (!map.hasImage(name)) map.addImage(name, img, { pixelRatio: 2 });
+  }));
+  ICON_LAYERS.forEach((l) => map.addLayer({
+    id: l.id, type: "symbol", source: l.source,
+    layout: {
+      "icon-image": l.image, "icon-size": l.size, "icon-allow-overlap": true, "icon-ignore-placement": true, visibility: "none",
+      ...(l.sort ? { "symbol-sort-key": l.sort } : {}),
+    },
+  }, "mask"));
+}
 
 function point(p, props) {
   return { type: "Feature", properties: props, geometry: { type: "Point", coordinates: p } };
@@ -148,8 +177,6 @@ function baseStyle(src) {
           "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5,
         },
       },
-      { id: "ghats", type: "circle", source: "ghats", paint: { "circle-radius": 5.5, "circle-color": MODE.water, "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } },
-      { id: "rail-st", type: "circle", source: "railSt", paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-stroke-color": MODE.rail, "circle-stroke-width": 2.5 } },
       {
         id: "jam-dhuts", type: "circle", source: "dhuts",
         layout: { "circle-sort-key": ["-", 0, ["get", "peak"]] },
@@ -169,17 +196,9 @@ function baseStyle(src) {
           "circle-stroke-width": ["case", ["get", "bottleneck"], 2.4, 1.4],
         },
       },
-      { id: "metro-st", type: "circle", source: "metroSt", paint: { "circle-radius": ["case", ["boolean", ["feature-state", "on"], false], 8, 5.5], "circle-color": "#ffffff", "circle-stroke-color": ["case", ["get", "open"], MODE.metro, "#8d949c"], "circle-stroke-width": 2.6 } },
+      { id: "metro-st", type: "circle", source: "metroSt", paint: { "circle-radius": ["case", ["boolean", ["feature-state", "on"], false], 15, 5.5], "circle-color": "#ffffff", "circle-stroke-color": ["case", ["get", "open"], MODE.metro, "#8d949c"], "circle-stroke-width": 2.6 } },
       { id: "race-road", type: "line", source: "raceRoad", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MODE.bus, "line-width": zoomWidth(3), "line-offset": ["interpolate", ["linear"], ["zoom"], 10, 4, 14, 9] } },
       { id: "trains", type: "circle", source: "trains", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 4, 14, 8], "circle-color": "#111111", "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.6 } },
-      {
-        id: "hubs", type: "circle", source: "hubs",
-        paint: {
-          "circle-radius": ["match", ["get", "t"], "metro", 4.5, "airport", 9, 7],
-          "circle-color": ["match", ["get", "t"], "airport", "#CC79A7", "bus_terminal", "#0072B2", "rail", "#3b3b3b", "launch", "#56B4E9", "metro", "#D55E00", "#8d949c"],
-          "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.8,
-        },
-      },
       {
         id: "race-dots", type: "circle", source: "raceDots",
         paint: { "circle-radius": 9, "circle-color": ["match", ["get", "m"], "metro", MODE.metro, MODE.bus], "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
@@ -205,10 +224,10 @@ function baseStyle(src) {
       ...[
         ["stand-label", "stands", 13, 0.9],
         ["ghat-label", "ghats", 11.5, 0.9],
-        ["rail-st-label", "railSt", 10, 1],
+        ["rail-st-label", "railSt", 10, 1.3],
         ["bus-stop-label", "busStops", 12.2, 0.9],
         ["jam-label", "dhuts", 11, 1.2],
-        ["hub-label", "hubs", 9, 1],
+        ["hub-label", "hubs", 9, 1.35],
         ["race-label", "raceDots", 9, 1.2],
       ].map(([id, source, minzoom, off]) => ({
         id, type: "symbol", source, minzoom,
@@ -224,7 +243,7 @@ function baseStyle(src) {
         id: "metro-label", type: "symbol", source: "metroSt",
         layout: {
           "text-field": ["get", "n"], "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 14, 14],
-          "text-variable-anchor": ["left", "right"], "text-radial-offset": 0.9, "text-justify": "auto",
+          "text-variable-anchor": ["left", "right"], "text-radial-offset": 1.15, "text-justify": "auto",
         },
         paint: { "text-color": ["case", ["get", "open"], "#1f2937", "#6b7280"], "text-halo-color": "#ffffff", "text-halo-width": 1.6 },
       },
@@ -241,8 +260,9 @@ const TIP_LAYERS = {
   "route-stops": (p) => [p.n, ""],
   "bus-stations": (p) => [p.n || "Bus station or counter", "Bus station in OpenStreetMap"],
   stands: (p) => [p.n || "Stand", p.v],
-  ghats: (p) => [p.n || "Boat ghat", "Boat ghat or launch terminal"],
-  "rail-st": (p) => [p.n, "Railway station"],
+  "ghat-icon": (p) => [p.n || "Boat ghat", "Boat ghat or launch terminal"],
+  "rail-icon": (p) => [p.n, "Railway station"],
+  "metro-icon": (p) => [p.n, p.open ? `Station ${p.no} of MRT Line 6` : "Under construction"],
   crossings: () => ["Level crossing", "Road crosses the railway at grade"],
   "jam-dhuts": (p) => [p.n, `${fmt(p.am)} pcu/hr morning, ${fmt(p.pm)} evening (DHUTS, 2010 report)`],
   "jam-vehits": (p) => [p.n, `Congestion spread score ${p.cost}${p.bottleneck ? ", bottleneck" : ""}`],
@@ -289,7 +309,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
     };
     map.on("mousemove", (e) => {
       const f = hit(e);
-      map.getCanvas().style.cursor = f && f.layer.type === "circle" ? "pointer" : "";
+      map.getCanvas().style.cursor = f && f.layer.type !== "line" ? "pointer" : "";
       if (!f) return tip.remove();
       const [title, sub] = TIP_LAYERS[f.layer.id](f.properties);
       const box = document.createElement("div");
@@ -308,14 +328,14 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
       const f = hit(e);
       if (!f) return;
       const p = f.properties;
-      if (f.layer.id === "metro-st") selectRef.current({ station: p.n });
+      if (f.layer.id === "metro-st" || f.layer.id === "metro-icon") selectRef.current({ station: p.n });
       if (f.layer.id === "bus-stops") selectRef.current({ stop: p.id, route: null });
       if (f.layer.id === "jam-dhuts") selectRef.current({ hotspot: p.n });
       if (f.layer.id === "thana-fill") selectRef.current({ thana: p.n });
     });
 
     map.on("load", () => {
-      fetch(url("boundaries.json")).then((r) => r.json()).then((fc) => {
+      Promise.all([fetch(url("boundaries.json")).then((r) => r.json()), addIcons(map)]).then(([fc]) => {
         const all = new maplibregl.LngLatBounds();
         const labels = [];
         fc.features.forEach((f) => {
@@ -417,7 +437,7 @@ export default function MapView({ view, corp, sel, select, focus, data, race, to
     if (!ready) return;
     map.setFilter("mask", ["==", ["get", "corp"], corp === "all" ? "none" : corp === "DNCC" ? "DSCC" : "DNCC"]);
     map.setFilter("thana-fill", corp === "all" ? null : ["==", ["get", "corp"], corp]);
-    const pointLayers = ["crossings", "bus-stations", "stands", "ghats", "rail-st", "jam-dhuts", "bus-stops", "stand-label", "ghat-label", "rail-st-label", "jam-label", "bus-stop-label"];
+    const pointLayers = ["crossings", "bus-stations", "stands", "ghat-icon", "rail-icon", "jam-dhuts", "bus-stops", "stand-label", "ghat-label", "rail-st-label", "jam-label", "bus-stop-label"];
     pointLayers.forEach((id) => map.setFilter(id, corp === "all" ? null : ["==", ["get", "corp"], corp]));
     const b = bounds.current[corp];
     if (b) map.fitBounds(b, { padding: 36, duration: reduceMotion ? 0 : 700 });
@@ -544,7 +564,7 @@ function Legend({ view, sel, data }) {
           ))}
         </div>
         {Object.entries(HUB).filter(([k]) => k !== "metro").map(([k, h]) => (
-          <p className="row" key={k}><span className="dot" style={{ background: h.color }} />{h.label}</p>
+          <p className="row" key={k}><Icon t={k} size={16} />{h.label}</p>
         ))}
       </div>
     );
@@ -553,7 +573,7 @@ function Legend({ view, sel, data }) {
     return (
       <div className="legend">
         {Object.entries(HUB).filter(([k]) => view === "hubs" || k !== "metro").map(([k, h]) => (
-          <p className="row" key={k}><span className="dot" style={{ background: h.color }} />{h.label}</p>
+          <p className="row" key={k}><Icon t={k} size={16} />{h.label}</p>
         ))}
         {view === "overview" && (
           <>
@@ -617,9 +637,9 @@ function Legend({ view, sel, data }) {
   if (view === "rail") {
     return (
       <div className="legend">
-        <p className="row"><span className="dot ringed" />Railway station</p>
+        <p className="row"><Icon t="rail" size={16} />Railway station</p>
         <p className="row"><span className="dot hollow" />Level crossing</p>
-        <p className="row"><span className="dot" style={{ background: MODE.water }} />Boat ghat or launch terminal</p>
+        <p className="row"><Icon t="launch" size={16} />Boat ghat or launch terminal</p>
       </div>
     );
   }
@@ -627,6 +647,7 @@ function Legend({ view, sel, data }) {
     return (
       <div className="legend">
         <p className="row"><span className="bar" style={{ background: MODE.metro }} />MRT Line 6, open</p>
+        <p className="row"><Icon t="metro" size={16} />Station</p>
         <p className="row"><span className="bar dashed" style={{ color: MODE.metro }} />Under construction</p>
         <p className="row"><span className="dot" style={{ background: MODE.bus, opacity: 0.55 }} />BRTA bus stoppage</p>
         <p className="row"><span className="dot" style={{ background: "#111" }} />Train, 1 second = 1 minute</p>

@@ -1,3 +1,4 @@
+import { Icon } from "../icons.jsx";
 import React, { useMemo } from "react";
 import { ROAD_CLASSES, LOCAL_COLOR, CORP, HUB, MODE, METRICS, classBreaks, classColor, fmt } from "../theme.js";
 
@@ -133,7 +134,7 @@ export default function OverviewPanel({ data, corp, sel, select, setFocus }) {
         <tbody>
           {Object.entries(HUB).map(([t, h]) => (
             <tr key={t}>
-              <td><i className="dot" style={{ background: h.color, marginRight: 8 }} />{h.label}{t === "metro" ? ", open" : ""}</td>
+              <td><Icon t={t} size={18} />{h.label}{t === "metro" ? ", open" : ""}</td>
               {corps.map((c) => <td key={c}>{hubCount(t, c)}</td>)}
             </tr>
           ))}

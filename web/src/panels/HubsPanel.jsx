@@ -1,3 +1,4 @@
+import { Icon } from "../icons.jsx";
 import React from "react";
 import { HUB, CORP } from "../theme.js";
 
@@ -16,7 +17,7 @@ export default function HubsPanel({ data, corp, setFocus }) {
         if (!list.length) return null;
         return (
           <section key={t}>
-            <h3><i className="dot" style={{ background: h.color, marginRight: 8 }} />{h.label}s</h3>
+            <h3><Icon t={t} size={22} />{h.label}s</h3>
             <ul className={`plain ${list.length < 5 ? "single" : ""}`}>
               {list.map((f) => (
                 <li key={f.properties.n}>

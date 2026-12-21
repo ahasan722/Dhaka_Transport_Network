@@ -192,3 +192,6 @@ a:hover { text-decoration-color: var(--ink); }
 .ramp { display: flex; margin: 4px 0 20px; }
 .ramp span { width: 40px; height: 12px; position: relative; }
 .ramp em { position: absolute; right: 0; top: 14px; transform: translateX(50%); font-style: normal; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.ico { display: inline-block; vertical-align: -4px; margin-right: 8px; flex: none; }
+.legend .row .ico { margin-right: 0; }
