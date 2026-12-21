@@ -1,0 +1,27 @@
+name: Fetch OSM extracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [pipeline/fetch_osm.py, .github/workflows/fetch-osm.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python pipeline/fetch_osm.py
+      - name: Publish extracts to osm-raw branch
+        run: |
+          cd raw
+          git init -q -b osm-raw
+          git config user.name "Abid Hasan"
+          git config user.email "ahasan722@users.noreply.github.com"
+          git add -A
+          git commit -qm "OSM extracts"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" osm-raw
