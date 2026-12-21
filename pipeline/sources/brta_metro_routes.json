@@ -1,0 +1,7116 @@
+{
+"source": "BRTA Dhaka Metro bus fare chart, notification 35.00.0000.020.26.005.16-540, effective 22 Sep 2026",
+"transcription": "github.com/gnShawon-git/dhaka-transit-navigator",
+"stops": {
+"airport": {
+"name": "Hazrat Shahjalal Airport",
+"name_bn": "বিমানবন্দর",
+"lat": 23.8513,
+"lon": 90.408
+},
+"kamalapur": {
+"name": "Kamalapur Railway Station",
+"name_bn": "কমলাপুর",
+"lat": 23.7316,
+"lon": 90.4264
+},
+"gabtoli": {
+"name": "Gabtoli Bus Terminal",
+"name_bn": "গাবতলী",
+"lat": 23.7837,
+"lon": 90.3442
+},
+"mohakhali": {
+"name": "Mohakhali Bus Terminal",
+"name_bn": "মহাখালী",
+"lat": 23.7782,
+"lon": 90.4012
+},
+"sayedabad": {
+"name": "Sayedabad Bus Terminal",
+"name_bn": "সায়েদাবাদ",
+"lat": 23.7145,
+"lon": 90.4268
+},
+"abdullahpur": {
+"name": "Abdullahpur",
+"name_bn": "আব্দুল্লাহপুর",
+"lat": 23.8794,
+"lon": 90.4009
+},
+"uttara_hb": {
+"name": "Uttara House Building",
+"name_bn": "উত্তরা হাউজ বিল্ডিং",
+"lat": 23.8744,
+"lon": 90.4002
+},
+"rajlakshmi": {
+"name": "Rajlakshmi (Uttara)",
+"name_bn": "রাজলক্ষ্মী",
+"lat": 23.8682,
+"lon": 90.4001
+},
+"jashimuddin": {
+"name": "Jashimuddin (Uttara)",
+"name_bn": "জসীমউদ্দিন",
+"lat": 23.8615,
+"lon": 90.4004
+},
+"diabari": {
+"name": "Uttara Diabari",
+"name_bn": "দিয়াবাড়ী",
+"lat": 23.8689,
+"lon": 90.3635
+},
+"khilkhet": {
+"name": "Khilkhet",
+"name_bn": "খিলক্ষেত",
+"lat": 23.8304,
+"lon": 90.4201
+},
+"kuril": {
+"name": "Kuril Bishwa Road",
+"name_bn": "কুড়িল বিশ্বরোড",
+"lat": 23.8211,
+"lon": 90.4216
+},
+"sheora": {
+"name": "Sheora",
+"name_bn": "শেওড়া",
+"lat": 23.8169,
+"lon": 90.4152
+},
+"bashundhara": {
+"name": "Bashundhara Gate",
+"name_bn": "বসুন্ধরা",
+"lat": 23.8135,
+"lon": 90.4239
+},
+"notun_bazar": {
+"name": "Notun Bazar",
+"name_bn": "নতুন বাজার",
+"lat": 23.7977,
+"lon": 90.4252
+},
+"badda": {
+"name": "Badda (Link Road)",
+"name_bn": "বাড্ডা লিংক রোড",
+"lat": 23.7805,
+"lon": 90.426
+},
+"rampura": {
+"name": "Rampura Bridge",
+"name_bn": "রামপুরা ব্রীজ",
+"lat": 23.7676,
+"lon": 90.4213
+},
+"banasree": {
+"name": "Banasree",
+"name_bn": "বনশ্রী",
+"lat": 23.7619,
+"lon": 90.4357
+},
+"gulshan_1": {
+"name": "Gulshan 1",
+"name_bn": "গুলশান-১",
+"lat": 23.7805,
+"lon": 90.4167
+},
+"gulshan_2": {
+"name": "Gulshan 2",
+"name_bn": "গুলশান-২",
+"lat": 23.7945,
+"lon": 90.4143
+},
+"kakoli": {
+"name": "Kakoli",
+"name_bn": "কাকলী",
+"lat": 23.7979,
+"lon": 90.4013
+},
+"banani": {
+"name": "Banani",
+"name_bn": "বনানী",
+"lat": 23.7937,
+"lon": 90.4027
+},
+"bijoy_sarani": {
+"name": "Bijoy Sarani",
+"name_bn": "বিজয় স্মরণী",
+"lat": 23.7655,
+"lon": 90.3894
+},
+"farmgate": {
+"name": "Farmgate",
+"name_bn": "ফার্মগেট",
+"lat": 23.7565,
+"lon": 90.3897
+},
+"kawran_bazar": {
+"name": "Kawran Bazar",
+"name_bn": "কাওরান বাজার",
+"lat": 23.751,
+"lon": 90.3934
+},
+"banglamotor": {
+"name": "Banglamotor",
+"name_bn": "বাংলামোটর",
+"lat": 23.7458,
+"lon": 90.3949
+},
+"shahbagh": {
+"name": "Shahbagh",
+"name_bn": "শাহবাগ",
+"lat": 23.7389,
+"lon": 90.3958
+},
+"press_club": {
+"name": "Press Club",
+"name_bn": "প্রেসক্লাব",
+"lat": 23.7296,
+"lon": 90.4092
+},
+"paltan": {
+"name": "Paltan",
+"name_bn": "পল্টন",
+"lat": 23.7316,
+"lon": 90.4119
+},
+"gulistan": {
+"name": "Gulistan (Fulbaria)",
+"name_bn": "গুলিস্তান",
+"lat": 23.7248,
+"lon": 90.4126
+},
+"motijheel": {
+"name": "Motijheel (Shapla Chattar)",
+"name_bn": "মতিঝিল",
+"lat": 23.7276,
+"lon": 90.4216
+},
+"kakrail": {
+"name": "Kakrail",
+"name_bn": "কাকরাইল",
+"lat": 23.7381,
+"lon": 90.4084
+},
+"malibagh": {
+"name": "Malibagh",
+"name_bn": "মালিবাগ",
+"lat": 23.7484,
+"lon": 90.4128
+},
+"mouchak": {
+"name": "Mouchak",
+"name_bn": "মৌচাক",
+"lat": 23.746,
+"lon": 90.4113
+},
+"moghbazar": {
+"name": "Moghbazar",
+"name_bn": "মগবাজার",
+"lat": 23.7495,
+"lon": 90.4036
+},
+"satrasta": {
+"name": "Satrasta (Tejgaon)",
+"name_bn": "সাতরাস্তা",
+"lat": 23.7582,
+"lon": 90.4017
+},
+"science_lab": {
+"name": "Science Lab",
+"name_bn": "সাইন্সল্যাব",
+"lat": 23.7393,
+"lon": 90.3834
+},
+"kalabagan": {
+"name": "Kalabagan",
+"name_bn": "কলাবাগান",
+"lat": 23.7465,
+"lon": 90.381
+},
+"dhanmondi_15": {
+"name": "Dhanmondi 15 (Jigatola)",
+"name_bn": "ধানমন্ডি-১৫",
+"lat": 23.7429,
+"lon": 90.3738
+},
+"new_market": {
+"name": "New Market",
+"name_bn": "নিউমার্কেট",
+"lat": 23.733,
+"lon": 90.3838
+},
+"azimpur": {
+"name": "Azimpur",
+"name_bn": "আজিমপুর",
+"lat": 23.7279,
+"lon": 90.3852
+},
+"sadarghat": {
+"name": "Sadarghat (Victoria Park)",
+"name_bn": "সদরঘাট",
+"lat": 23.7073,
+"lon": 90.4114
+},
+"asad_gate": {
+"name": "Asad Gate",
+"name_bn": "আসাদ গেট",
+"lat": 23.7603,
+"lon": 90.3725
+},
+"mohammadpur": {
+"name": "Mohammadpur (Bus Stand)",
+"name_bn": "মোহাম্মদপুর",
+"lat": 23.7574,
+"lon": 90.3627
+},
+"shyamoli": {
+"name": "Shyamoli",
+"name_bn": "শ্যামলী",
+"lat": 23.7717,
+"lon": 90.3636
+},
+"kallyanpur": {
+"name": "Kallyanpur",
+"name_bn": "কল্যাণপুর",
+"lat": 23.7764,
+"lon": 90.3607
+},
+"technical": {
+"name": "Technical Mor",
+"name_bn": "টেকনিক্যাল",
+"lat": 23.7817,
+"lon": 90.3522
+},
+"agargaon": {
+"name": "Agargaon",
+"name_bn": "আগারগাঁও",
+"lat": 23.7782,
+"lon": 90.3782
+},
+"shewrapara": {
+"name": "Shewrapara",
+"name_bn": "শেওড়াপাড়া",
+"lat": 23.7905,
+"lon": 90.3755
+},
+"kazipara": {
+"name": "Kazipara",
+"name_bn": "কাজীপাড়া",
+"lat": 23.7976,
+"lon": 90.3733
+},
+"mirpur_1": {
+"name": "Mirpur 1",
+"name_bn": "মিরপুর-১",
+"lat": 23.7985,
+"lon": 90.3536
+},
+"mirpur_2": {
+"name": "Mirpur 2",
+"name_bn": "মিরপুর-২",
+"lat": 23.8049,
+"lon": 90.362
+},
+"mirpur_10": {
+"name": "Mirpur 10",
+"name_bn": "মিরপুর-১০",
+"lat": 23.807,
+"lon": 90.3686
+},
+"mirpur_11": {
+"name": "Mirpur 11",
+"name_bn": "মিরপুর-১১",
+"lat": 23.8172,
+"lon": 90.3665
+},
+"mirpur_12": {
+"name": "Mirpur 12 (Pallabi)",
+"name_bn": "মিরপুর-১২",
+"lat": 23.8286,
+"lon": 90.3642
+},
+"kalshi": {
+"name": "Kalshi",
+"name_bn": "কালশী",
+"lat": 23.8195,
+"lon": 90.3761
+},
+"jatrabari": {
+"name": "Jatrabari",
+"name_bn": "যাত্রাবাড়ী",
+"lat": 23.7104,
+"lon": 90.4348
+},
+"signboard": {
+"name": "Signboard",
+"name_bn": "সাইনবোর্ড",
+"lat": 23.6948,
+"lon": 90.4833
+},
+"postogola": {
+"name": "Postogola",
+"name_bn": "পোস্তগোলা",
+"lat": 23.6939,
+"lon": 90.4281
+},
+"mugda": {
+"name": "Mugda / Basabo",
+"name_bn": "মুগদা",
+"lat": 23.7324,
+"lon": 90.4337
+},
+"tikatuli": {
+"name": "Tikatuli",
+"name_bn": "টিকাটুলি",
+"lat": 23.71898,
+"lon": 90.42401
+},
+"kanchpur": {
+"name": "Kanchpur Bridge",
+"name_bn": "কাঁচপুরব্রীজ",
+"lat": 23.70325,
+"lon": 90.51728
+},
+"shukrabad": {
+"name": "Shukrabad",
+"name_bn": "শুক্রাবাদ",
+"lat": 23.74249,
+"lon": 90.38059
+},
+"buet": {
+"name": "BUET",
+"name_bn": "বুয়েট",
+"lat": 23.7253,
+"lon": 90.39117
+},
+"college_gate": {
+"name": "College Gate",
+"name_bn": "কলেজগেট",
+"lat": 23.76941,
+"lon": 90.36833
+},
+"ecb_chattar": {
+"name": "ECB Mor",
+"name_bn": "ইসিবি মোড়",
+"lat": 23.82258,
+"lon": 90.39343
+},
+"mirpur_14": {
+"name": "Mirpur-14",
+"name_bn": "মিরপুর (১৪)",
+"lat": 23.79884,
+"lon": 90.38471
+},
+"khilgaon_taltola": {
+"name": "Khilgaon Taltola",
+"name_bn": "খিলগাও তালতলা",
+"lat": 23.75063,
+"lon": 90.42476
+},
+"baipail": {
+"name": "Baipail",
+"name_bn": "বাইপাইল",
+"lat": 23.90572,
+"lon": 90.32315
+},
+"kamarpara": {
+"name": "Kamarpara",
+"name_bn": "কামারপাড়া",
+"lat": 23.88919,
+"lon": 90.38828
+},
+"azampur": {
+"name": "Azampur",
+"name_bn": "আজমপুর",
+"lat": 23.86801,
+"lon": 90.40048
+},
+"staff_road": {
+"name": "Staff Road",
+"name_bn": "স্টাফরোড",
+"lat": 23.8117,
+"lon": 90.40369
+},
+"babubazar": {
+"name": "Babubazar Bridge",
+"name_bn": "বাবু বাজার ব্রীজ",
+"lat": 23.71205,
+"lon": 90.40351
+},
+"keraniganj": {
+"name": "Keraniganj (New Jail)",
+"name_bn": "কেরানীগঞ্জ (নতুন জেলখানা)",
+"lat": 23.7005,
+"lon": 90.38264
+},
+"nabisco": {
+"name": "Nabisco",
+"name_bn": "নাবিস্কো",
+"lat": 23.76926,
+"lon": 90.40122
+},
+"fakirapul": {
+"name": "Fakirapul",
+"name_bn": "ফকিরাপুল",
+"lat": 23.73255,
+"lon": 90.41699
+},
+"ghatarchar": {
+"name": "Ghatarchar",
+"name_bn": "ঘাটারচর",
+"lat": 23.73505,
+"lon": 90.33544
+},
+"nadda": {
+"name": "Nadda",
+"name_bn": "নর্দ্দা",
+"lat": 23.81037,
+"lon": 90.41952
+},
+"zirabo": {
+"name": "Zirabo",
+"name_bn": "জিরাব",
+"lat": 23.91222,
+"lon": 90.3194
+},
+"fantasy_kingdom": {
+"name": "Fantasy Kingdom",
+"name_bn": "ফ্যান্টাসী",
+"lat": 23.93591,
+"lon": 90.2923
+},
+"epz": {
+"name": "EPZ",
+"name_bn": "ইপিজেড",
+"lat": 23.94864,
+"lon": 90.27357
+},
+"zirani": {
+"name": "Zirani",
+"name_bn": "জিরানী",
+"lat": 23.99354,
+"lon": 90.25564
+},
+"nandan_park": {
+"name": "Nandan Park",
+"name_bn": "নন্দনপার্ক",
+"lat": 24.03047,
+"lon": 90.24027
+},
+"chandra": {
+"name": "Chandra",
+"name_bn": "চন্দ্রা",
+"lat": 24.07484,
+"lon": 90.20901
+},
+"narayanganj": {
+"name": "Link Road",
+"name_bn": "লিংক রোড",
+"lat": 23.62367,
+"lon": 90.49881
+},
+"savar": {
+"name": "Savar",
+"name_bn": "সাভার",
+"lat": 23.8477,
+"lon": 90.2587
+},
+"meradia_bazar": {
+"name": "Meradia Bazar",
+"name_bn": "মেরাদিয়া বাজার",
+"lat": 23.76187,
+"lon": 90.44426
+},
+"amulia_staff_quarter": {
+"name": "Amulia Staff Quarter",
+"name_bn": "আমুলিয়া স্টাফ কোয়ার্টার",
+"lat": 23.73759,
+"lon": 90.48226
+},
+"tongi": {
+"name": "Tongi",
+"name_bn": "টঙ্গী",
+"lat": 23.97883,
+"lon": 90.38023
+},
+"gazipur_chourasta": {
+"name": "Gazipur Chourasta",
+"name_bn": "গাজীপুর চৌঃ",
+"lat": 23.98911,
+"lon": 90.38157
+},
+"rajendrapur": {
+"name": "Rajendrapur",
+"name_bn": "রাজেন্দ্রপুর",
+"lat": 24.09537,
+"lon": 90.40187
+},
+"kapasia": {
+"name": "Kapasia",
+"name_bn": "কাপাসিয়া",
+"lat": 24.103,
+"lon": 90.5712
+},
+"sreepur": {
+"name": "Sreepur",
+"name_bn": "শ্রীপুর",
+"lat": 24.19888,
+"lon": 90.4782
+},
+"bormi": {
+"name": "Bormi",
+"name_bn": "বর্মী",
+"lat": 24.22589,
+"lon": 90.40953
+},
+"konabari": {
+"name": "Konabari",
+"name_bn": "কোণাবাড়ী",
+"lat": 24.00955,
+"lon": 90.32063
+},
+"safipur": {
+"name": "Safipur",
+"name_bn": "সফিপুর",
+"lat": 24.02936,
+"lon": 90.26688
+},
+"kaliakair": {
+"name": "Kaliakair",
+"name_bn": "কালিয়াকৈর",
+"lat": 24.07758,
+"lon": 90.20973
+},
+"gazipur": {
+"name": "Gazipur",
+"name_bn": "গাজীপুর",
+"lat": 23.99972,
+"lon": 90.4184
+},
+"manikganj": {
+"name": "Manikganj",
+"name_bn": "মানিকগঞ্জ",
+"lat": 23.83298,
+"lon": 89.96669
+},
+"cherag_ali": {
+"name": "Cherag Ali",
+"name_bn": "চেরাগআলী",
+"lat": 23.90577,
+"lon": 90.39911
+},
+"board_bazar": {
+"name": "Board Bazar",
+"name_bn": "বোর্ড বাজার",
+"lat": 23.94521,
+"lon": 90.38252
+},
+"madanpur": {
+"name": "Madanpur",
+"name_bn": "মদনপুর",
+"lat": 23.6097,
+"lon": 90.51941
+},
+"nayabazar": {
+"name": "Nayabazar",
+"name_bn": "নয়াবাজার",
+"lat": 23.7138,
+"lon": 90.4059
+},
+"jinjira": {
+"name": "Jinjira",
+"name_bn": "জিঞ্জিরা",
+"lat": 23.70485,
+"lon": 90.39354
+},
+"nawabganj": {
+"name": "Nawabganj",
+"name_bn": "নবাবগঞ্জ",
+"lat": 23.66052,
+"lon": 90.16048
+},
+"bhulta": {
+"name": "Bhulta",
+"name_bn": "ভুলতা",
+"lat": 23.78368,
+"lon": 90.56734
+},
+"sonargaon": {
+"name": "Mograpara",
+"name_bn": "মোগড়া পাড়া",
+"lat": 23.6476,
+"lon": 90.6105
+},
+"meghna_ghat": {
+"name": "Meghna Ghat",
+"name_bn": "মেঘনা ঘাট",
+"lat": 23.61913,
+"lon": 90.6158
+},
+"chankharpul": {
+"name": "Chankharpul",
+"name_bn": "চাঁনখারপুল",
+"lat": 23.72313,
+"lon": 90.39989
+},
+"palashi": {
+"name": "Palashi",
+"name_bn": "পলাশী",
+"lat": 23.72623,
+"lon": 90.38725
+},
+"dhamrai": {
+"name": "Dhamrai",
+"name_bn": "ধামরাই",
+"lat": 23.91835,
+"lon": 90.21421
+},
+"kachukhet": {
+"name": "Kachukhet",
+"name_bn": "কচুক্ষেত",
+"lat": 23.79346,
+"lon": 90.38976
+},
+"sainik_club": {
+"name": "Sainik Club",
+"name_bn": "সৈনিক ক্লাব",
+"lat": 23.79123,
+"lon": 90.39953
+},
+"beraid": {
+"name": "Beraid",
+"name_bn": "বেরাইদ",
+"lat": 23.7885,
+"lon": 90.454
+},
+"mirpur_dohs": {
+"name": "Mirpur DOHS",
+"name_bn": "মিরপুর ডিওএইচ এস",
+"lat": 23.83698,
+"lon": 90.36936
+},
+"ashulia": {
+"name": "Ashulia",
+"name_bn": "আশুলিয়া",
+"lat": 23.89699,
+"lon": 90.32896
+},
+"nabinagar": {
+"name": "Nabinagar (Savar)",
+"name_bn": "নবীনগর (সাভার)",
+"lat": 23.91237,
+"lon": 90.26052
+},
+"mawa_ghat": {
+"name": "Mawa Ferry Ghat",
+"name_bn": "মাওয়া ফেরীঘাট",
+"lat": 23.4712,
+"lon": 90.2623
+},
+"atibazar": {
+"name": "Atibazar",
+"name_bn": "আটিবাজার",
+"lat": 23.73003,
+"lon": 90.3335
+},
+"aminbazar": {
+"name": "Aminbazar",
+"name_bn": "আমিন বাজার",
+"lat": 23.78649,
+"lon": 90.33018
+},
+"hemayetpur": {
+"name": "Hemayetpur",
+"name_bn": "হেমায়েতপুর",
+"lat": 23.79353,
+"lon": 90.27087
+},
+"mirpur_6": {
+"name": "Mirpur-6",
+"name_bn": "মিরপুর-৬",
+"lat": 23.81072,
+"lon": 90.36419
+},
+"demra_staff_quarter": {
+"name": "Staff Quarter",
+"name_bn": "স্টাফ কোয়ার্টার",
+"lat": 23.71983,
+"lon": 90.49046
+},
+"bakshibazar": {
+"name": "Bakshibazar",
+"name_bn": "বকশিবাজার",
+"lat": 23.7223,
+"lon": 90.39552
+},
+"bhashantek": {
+"name": "Bhashantek",
+"name_bn": "ভাষানটেক",
+"lat": 23.81359,
+"lon": 90.38982
+},
+"kalampur": {
+"name": "Kalampur",
+"name_bn": "কালামপুর",
+"lat": 23.91792,
+"lon": 90.15465
+},
+"rajarbagh": {
+"name": "Rajarbagh",
+"name_bn": "রাজারবাগ",
+"lat": 23.73826,
+"lon": 90.41758
+},
+"ittefaq": {
+"name": "Ittefaq",
+"name_bn": "ইত্তেফাক",
+"lat": 23.7172,
+"lon": 90.42308
+},
+"khilgaon_railgate": {
+"name": "Khilgaon Railgate",
+"name_bn": "খিলগাও রেলগেট",
+"lat": 23.74151,
+"lon": 90.42923
+},
+"ubl": {
+"name": "UBL",
+"name_bn": "ইউবিএল",
+"lat": 23.72889,
+"lon": 90.41358
+},
+"balughat": {
+"name": "Balughat",
+"name_bn": "বালুঘাট",
+"lat": 23.7565,
+"lon": 90.3897
+},
+"uttara_raniganj": {
+"name": "Uttara (Raniganj)",
+"name_bn": "উত্তরা (রাণীগঞ্জ)",
+"lat": 23.7977,
+"lon": 90.4252
+},
+"titumir_college": {
+"name": "Titumir College",
+"name_bn": "তিতুমীর কলেজ",
+"lat": 23.77917,
+"lon": 90.40773
+},
+"dayaganj_road": {
+"name": "Dayaganj Road",
+"name_bn": "দয়াগঞ্জ রোড",
+"lat": 23.7143,
+"lon": 90.42417
+},
+"dhopkhola": {
+"name": "Dhopkhola",
+"name_bn": "ধোপখোলা",
+"lat": 23.733,
+"lon": 90.3838
+},
+"priyangon_gate": {
+"name": "Priyangon Gate",
+"name_bn": "প্রিয়াঙ্গন গেট",
+"lat": 23.80213,
+"lon": 90.35251
+},
+"eastern_housing": {
+"name": "Eastern Housing",
+"name_bn": "ইস্টার্ন হাউজিং",
+"lat": 23.82754,
+"lon": 90.34487
+},
+"dhour": {
+"name": "Dhour",
+"name_bn": "ধওর",
+"lat": 23.87895,
+"lon": 90.32941
+},
+"rajabari": {
+"name": "Rajabari",
+"name_bn": "রাজাবাড়ী",
+"lat": 24.09842,
+"lon": 90.4696
+},
+"hotapara": {
+"name": "Hotapara",
+"name_bn": "হোতাপাড়া",
+"lat": 24.11278,
+"lon": 90.41471
+},
+"bagher_bazar": {
+"name": "Bagher Bazar",
+"name_bn": "বাঘের বাজার",
+"lat": 24.1363,
+"lon": 90.43206
+},
+"mawna_chourasta": {
+"name": "Mawna Chourasta",
+"name_bn": "মাওনা চৌরাস্তা",
+"lat": 24.149,
+"lon": 90.44143
+},
+"paturia": {
+"name": "Paturia",
+"name_bn": "পাটুরিয়া",
+"lat": 23.83298,
+"lon": 89.96669
+},
+"madanganj": {
+"name": "Madanganj",
+"name_bn": "মদনগঞ্জ",
+"lat": 23.7145,
+"lon": 90.4268
+},
+"shonir_akhra": {
+"name": "Shonir Akhra",
+"name_bn": "শনিরআখড়া",
+"lat": 23.68038,
+"lon": 90.45696
+},
+"rayerbag": {
+"name": "Rayerbag",
+"name_bn": "রায়েরবাগ",
+"lat": 23.66537,
+"lon": 90.46804
+},
+"dhaleshwar": {
+"name": "Dhaleshwar",
+"name_bn": "ধলেশ্বর",
+"lat": 23.7104,
+"lon": 90.4348
+},
+"progoti_sarani": {
+"name": "Progoti Sarani",
+"name_bn": "প্রগতি সরনী",
+"lat": 23.79179,
+"lon": 90.40886
+},
+"konakhola": {
+"name": "Konakhola Bazar",
+"name_bn": "কোণাখোলা বাজার",
+"lat": 23.6985,
+"lon": 90.36014
+},
+"ramer_kanda": {
+"name": "Ramer Kanda",
+"name_bn": "রামের কান্দা",
+"lat": 23.69311,
+"lon": 90.33182
+},
+"syedpur": {
+"name": "Syedpur",
+"name_bn": "সৈয়দপুর",
+"lat": 23.68828,
+"lon": 90.30641
+},
+"kharshur": {
+"name": "Kharshur",
+"name_bn": "খারশুর",
+"lat": 23.67792,
+"lon": 90.25196
+},
+"tikorpur": {
+"name": "Tikorpur",
+"name_bn": "টিকরপুর",
+"lat": 23.67171,
+"lon": 90.21929
+},
+"agla_bazar": {
+"name": "Agla Bazar",
+"name_bn": "আগলা বাজার",
+"lat": 23.67005,
+"lon": 90.21058
+},
+"boxnagar": {
+"name": "Boxnagar",
+"name_bn": "বক্সনগর",
+"lat": 23.6648,
+"lon": 90.18299
+},
+"shurganj": {
+"name": "Shurganj",
+"name_bn": "শুরগঞ্জ",
+"lat": 23.66231,
+"lon": 90.16992
+},
+"bagmara": {
+"name": "Bagmara",
+"name_bn": "বাগমারা",
+"lat": 23.66176,
+"lon": 90.16702
+},
+"majhir_kanda": {
+"name": "Majhir Kanda",
+"name_bn": "মাঝির কান্দা",
+"lat": 23.66052,
+"lon": 90.16048
+},
+"bandura": {
+"name": "Bandura",
+"name_bn": "বান্দুরা",
+"lat": 23.66052,
+"lon": 90.16048
+},
+"baruakhali": {
+"name": "Baruakhali",
+"name_bn": "বারুয়াখালী",
+"lat": 23.66052,
+"lon": 90.16048
+},
+"khashiakhali_beribadh": {
+"name": "Khashiakhali Beribadh",
+"name_bn": "খাসিয়াখালী বেড়িবাঁধ",
+"lat": 23.66052,
+"lon": 90.16048
+},
+"bosila": {
+"name": "Bosila",
+"name_bn": "বসিলা",
+"lat": 23.7603,
+"lon": 90.3725
+},
+"cantonment_signal_gate": {
+"name": "Cantonment Signal Gate",
+"name_bn": "ক্যান্টনমেন্ট সিগন্যাল গেট",
+"lat": 23.80606,
+"lon": 90.3925
+},
+"workshop": {
+"name": "Workshop",
+"name_bn": "ওয়ার্ক সপ",
+"lat": 23.78128,
+"lon": 90.3911
+},
+"tantibazar": {
+"name": "Tantibazar",
+"name_bn": "তাতি বাজার",
+"lat": 23.71772,
+"lon": 90.40755
+},
+"chunkutia": {
+"name": "Chunkutia",
+"name_bn": "চুন কুটিয়া",
+"lat": 23.70895,
+"lon": 90.39791
+},
+"mascot_plaza": {
+"name": "Mascot Plaza",
+"name_bn": "মাস্কট প্লাজা",
+"lat": 23.85912,
+"lon": 90.38822
+},
+"khilgaon_flyover": {
+"name": "Khilgaon Flyover",
+"name_bn": "খিলগাও ফ্লাইওভার",
+"lat": 23.7429,
+"lon": 90.43
+},
+"zillur_rahman_flyover": {
+"name": "Zillur Rahman Flyover",
+"name_bn": "মোঃ জিল্লুর রহমান ফ্লাইওভার",
+"lat": 23.82008,
+"lon": 90.39256
+},
+"trimohoni": {
+"name": "Trimohoni",
+"name_bn": "ত্রিমোহনী",
+"lat": 23.75466,
+"lon": 90.44956
+},
+"nardapara_bridge": {
+"name": "Nardapara Bridge",
+"name_bn": "নর্দাপাড়া ব্রীজ",
+"lat": 23.74743,
+"lon": 90.46342
+},
+"monthahajir_mor": {
+"name": "Monthahajir Mor",
+"name_bn": "মন্থাহাজীর মোড়",
+"lat": 23.74511,
+"lon": 90.46785
+},
+"ikuria": {
+"name": "Ikuria",
+"name_bn": "ইকুরিয়া",
+"lat": 23.6939,
+"lon": 90.4281
+},
+"urojahaj_crossing": {
+"name": "Urojahaj Crossing",
+"name_bn": "উড়োজাহাজ ক্রসিং",
+"lat": 23.7648,
+"lon": 90.37657
+},
+"kurmitola_general_hospital": {
+"name": "Kurmitola General Hospital",
+"name_bn": "কুর্মিটোলা জেনারেল হাসপাতাল",
+"lat": 23.81557,
+"lon": 90.40471
+},
+"sultana_kamal_bridge": {
+"name": "Sultana Kamal Bridge",
+"name_bn": "সুলতানা কামাল ব্রীজ",
+"lat": 23.71473,
+"lon": 90.49871
+},
+"tarabo_bishwa_road": {
+"name": "Tarabo Bishwa Road",
+"name_bn": "তারাবো বিশ্বরোড",
+"lat": 23.70963,
+"lon": 90.50696
+},
+"demra_bridge": {
+"name": "Demra Bridge",
+"name_bn": "ডেমরা ব্রীজ",
+"lat": 23.71983,
+"lon": 90.49046
+},
+"meradia_notun_rasta": {
+"name": "Meradia (Notun Rasta)",
+"name_bn": "মেরাদিয়া (নতুন রাস্তা)",
+"lat": 23.74861,
+"lon": 90.45299
+},
+"shialbari": {
+"name": "Shialbari",
+"name_bn": "শিয়ালবাড়ী",
+"lat": 23.807,
+"lon": 90.3686
+},
+"demra": {
+"name": "Demra",
+"name_bn": "ডেমরা",
+"lat": 23.75195,
+"lon": 90.48396
+},
+"rupshi": {
+"name": "Rupshi",
+"name_bn": "রূপসী",
+"lat": 23.76396,
+"lon": 90.51551
+},
+"barpa": {
+"name": "Barpa",
+"name_bn": "বরপা",
+"lat": 23.76796,
+"lon": 90.52603
+},
+"chittagong_road": {
+"name": "Chittagong Road",
+"name_bn": "চিটাগাং রোড",
+"lat": 23.69994,
+"lon": 90.50398
+},
+"kamrangirchar_beribadh": {
+"name": "Kamrangirchar (Beribadh)",
+"name_bn": "কামরাঙ্গীরচর (বেড়ীবাঁধ)",
+"lat": 23.7574,
+"lon": 90.3627
+},
+"dhour_mor": {
+"name": "Dhour Mor",
+"name_bn": "ধউর মোড়",
+"lat": 23.89922,
+"lon": 90.33263
+},
+"narsinghapur": {
+"name": "Narsinghapur",
+"name_bn": "নরসিংহপুর",
+"lat": 23.95622,
+"lon": 90.31996
+},
+"kashimpur": {
+"name": "Kashimpur",
+"name_bn": "কাশেমপুর",
+"lat": 23.98288,
+"lon": 90.32029
+},
+"islampur": {
+"name": "Islampur",
+"name_bn": "ইসলামপুর",
+"lat": 23.91399,
+"lon": 90.22956
+},
+"baniajuri": {
+"name": "Baniajuri",
+"name_bn": "বানিয়াজুড়ি",
+"lat": 23.83298,
+"lon": 89.96669
+},
+"barangail": {
+"name": "Barangail",
+"name_bn": "বরংগাইল",
+"lat": 23.83298,
+"lon": 89.96669
+},
+"uthuli": {
+"name": "Uthuli",
+"name_bn": "উথুলী",
+"lat": 23.83298,
+"lon": 89.96669
+},
+"bhawar_viti_south_keraniganj": {
+"name": "Bhawar Viti (South Keraniganj)",
+"name_bn": "ভাওয়ার ভিটি (দক্ষিণ কেরানীগঞ্জ)",
+"lat": 24.09537,
+"lon": 90.40187
+},
+"abdullahpur_jailkhana": {
+"name": "Abdullahpur (Jailkhana)",
+"name_bn": "আব্দুল্লাহপুর (জেলখানা)",
+"lat": 24.09537,
+"lon": 90.40187
+},
+"chunkutia_bazar": {
+"name": "Chunkutia Bazar",
+"name_bn": "চুনকুটিয়া বাজার",
+"lat": 23.85144,
+"lon": 90.40291
+},
+"kadamtali": {
+"name": "Kadamtali",
+"name_bn": "কদমতলী",
+"lat": 23.81078,
+"lon": 90.40309
+},
+"rohitpur": {
+"name": "Rohitpur",
+"name_bn": "রুহিতপুর",
+"lat": 23.68935,
+"lon": 90.31204
+},
+"komorganj": {
+"name": "Komorganj",
+"name_bn": "কোমরগঞ্জ",
+"lat": 23.66134,
+"lon": 90.1648
+},
+"khilgaon_khidma_hospital": {
+"name": "Khilgaon Khidma Hospital",
+"name_bn": "খিলগাঁও খিদমা হাসপাতাল",
+"lat": 23.74151,
+"lon": 90.42923
+},
+"bejgaon_chourasta": {
+"name": "Bejgaon Chourasta",
+"name_bn": "বেজগাঁও চৌরাস্তা",
+"lat": 23.54254,
+"lon": 90.30413
+}
+},
+"routes": [
+{
+"code": "A-101",
+"from": "Kalshi (Mirpur-12)",
+"to": "Kanchpur Bridge",
+"km": 28.8,
+"stops": [
+[
+"kalshi",
+0.0
+],
+[
+"mirpur_12",
+2.2
+],
+[
+"mirpur_10",
+4.7
+],
+[
+"kazipara",
+6.1
+],
+[
+"shewrapara",
+6.8
+],
+[
+"farmgate",
+11.4
+],
+[
+"shahbagh",
+13.7
+],
+[
+"paltan",
+15.6
+],
+[
+"gulistan",
+16.6
+],
+[
+"tikatuli",
+17.8
+],
+[
+"sayedabad",
+18.9
+],
+[
+"jatrabari",
+19.9
+],
+[
+"signboard",
+24.8
+],
+[
+"kanchpur",
+28.8
+]
+]
+},
+{
+"code": "A-102",
+"from": "Pallabi",
+"to": "Sadarghat",
+"km": 16.9,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+0.4
+],
+[
+"mirpur_10",
+2.3
+],
+[
+"kazipara",
+3.7
+],
+[
+"farmgate",
+9.0
+],
+[
+"press_club",
+13.2
+],
+[
+"sadarghat",
+14.7
+]
+]
+},
+{
+"code": "A-105",
+"from": "Pallabi (Duaripara)",
+"to": "Dhakeshwari",
+"km": 15.1,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+1.3
+],
+[
+"mirpur_10",
+3.2
+],
+[
+"kazipara",
+4.6
+],
+[
+"shewrapara",
+5.3
+],
+[
+"agargaon",
+7.0
+],
+[
+"kalabagan",
+10.6
+],
+[
+"shukrabad",
+11.1
+],
+[
+"azimpur",
+15.1
+]
+]
+},
+{
+"code": "A-110",
+"from": "Duaripara",
+"to": "Dhakeshwari",
+"km": 16.7,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_2",
+2.0
+],
+[
+"mirpur_1",
+3.7
+],
+[
+"technical",
+4.6
+],
+[
+"asad_gate",
+9.1
+],
+[
+"science_lab",
+11.8
+],
+[
+"buet",
+14.9
+],
+[
+"gulistan",
+16.7
+]
+]
+},
+{
+"code": "A-111",
+"from": "Pallabi (Ceramic)",
+"to": "Dilkusha (Sonali Bank)",
+"km": 17.0,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+0.7
+],
+[
+"mirpur_10",
+2.6
+],
+[
+"kazipara",
+3.7
+],
+[
+"farmgate",
+9.0
+],
+[
+"paltan",
+13.5
+],
+[
+"gulistan",
+13.8
+],
+[
+"motijheel",
+17.0
+]
+]
+},
+{
+"code": "A-114",
+"from": "Mirpur Zoo",
+"to": "Sayedabad",
+"km": 18.3,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+2.7
+],
+[
+"kallyanpur",
+5.0
+],
+[
+"shyamoli",
+5.4
+],
+[
+"college_gate",
+6.3
+],
+[
+"asad_gate",
+7.2
+],
+[
+"farmgate",
+9.0
+],
+[
+"kawran_bazar",
+10.0
+],
+[
+"shahbagh",
+11.4
+],
+[
+"press_club",
+13.1
+],
+[
+"gulistan",
+14.1
+],
+[
+"ittefaq",
+17.2
+],
+[
+"sayedabad",
+18.3
+]
+]
+},
+{
+"code": "A-115",
+"from": "Mirpur-1 (Boishakhi Super Market)",
+"to": "Jatrabari",
+"km": 17.6,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+1.0
+],
+[
+"kallyanpur",
+3.2
+],
+[
+"shyamoli",
+3.9
+],
+[
+"college_gate",
+4.6
+],
+[
+"shukrabad",
+6.8
+],
+[
+"kalabagan",
+7.4
+],
+[
+"science_lab",
+8.4
+],
+[
+"shahbagh",
+9.7
+],
+[
+"press_club",
+11.5
+],
+[
+"gulistan",
+12.5
+],
+[
+"motijheel",
+13.8
+],
+[
+"jatrabari",
+17.6
+]
+]
+},
+{
+"code": "A-119",
+"from": "Duaripara",
+"to": "Victoria Park",
+"km": 18.3,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+1.8
+],
+[
+"mirpur_10",
+3.7
+],
+[
+"kazipara",
+5.1
+],
+[
+"farmgate",
+10.4
+],
+[
+"press_club",
+14.6
+],
+[
+"sadarghat",
+16.1
+]
+]
+},
+{
+"code": "A-122",
+"from": "Mirpur-12 (ECB Chattar)",
+"to": "Azimpur",
+"km": 22.0,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"ecb_chattar",
+4.4
+],
+[
+"mirpur_10",
+8.9
+],
+[
+"kazipara",
+10.3
+],
+[
+"shewrapara",
+11.0
+],
+[
+"agargaon",
+12.7
+],
+[
+"shyamoli",
+14.0
+],
+[
+"college_gate",
+14.5
+],
+[
+"asad_gate",
+15.9
+],
+[
+"azimpur",
+22.0
+]
+]
+},
+{
+"code": "A-127",
+"from": "Mirpur Mazar Road",
+"to": "Azimpur",
+"km": 12.0,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"shyamoli",
+4.6
+],
+[
+"asad_gate",
+6.6
+],
+[
+"kalabagan",
+8.6
+],
+[
+"science_lab",
+10.0
+],
+[
+"new_market",
+10.6
+],
+[
+"azimpur",
+12.0
+]
+]
+},
+{
+"code": "A-129",
+"from": "Mirpur-14",
+"to": "Khilgaon Taltola",
+"km": 25.7,
+"stops": [
+[
+"mirpur_14",
+0.0
+],
+[
+"mirpur_10",
+2.1
+],
+[
+"mirpur_1",
+3.6
+],
+[
+"technical",
+5.3
+],
+[
+"shyamoli",
+7.4
+],
+[
+"asad_gate",
+8.9
+],
+[
+"shukrabad",
+9.4
+],
+[
+"kalabagan",
+10.1
+],
+[
+"science_lab",
+11.8
+],
+[
+"shahbagh",
+13.1
+],
+[
+"press_club",
+14.7
+],
+[
+"motijheel",
+17.1
+],
+[
+"kamalapur",
+18.1
+],
+[
+"mugda",
+20.9
+],
+[
+"khilgaon_railgate",
+23.3
+],
+[
+"khilgaon_taltola",
+25.7
+]
+]
+},
+{
+"code": "A-131",
+"from": "Mirpur Zoo",
+"to": "Sadarghat",
+"km": 16.0,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+3.8
+],
+[
+"shyamoli",
+5.4
+],
+[
+"asad_gate",
+7.2
+],
+[
+"farmgate",
+9.0
+],
+[
+"press_club",
+12.6
+],
+[
+"gulistan",
+13.7
+],
+[
+"sadarghat",
+16.0
+]
+]
+},
+{
+"code": "A-132",
+"from": "Baipail",
+"to": "Keraniganj (New Jail)",
+"km": 47.5,
+"stops": [
+[
+"baipail",
+0.0
+],
+[
+"kamarpara",
+15.5
+],
+[
+"abdullahpur",
+17.7
+],
+[
+"azampur",
+18.4
+],
+[
+"airport",
+20.7
+],
+[
+"khilkhet",
+23.5
+],
+[
+"kuril",
+24.4
+],
+[
+"staff_road",
+26.4
+],
+[
+"kakoli",
+28.4
+],
+[
+"mohakhali",
+30.2
+],
+[
+"farmgate",
+33.1
+],
+[
+"shahbagh",
+35.5
+],
+[
+"press_club",
+37.3
+],
+[
+"gulistan",
+38.8
+],
+[
+"babubazar",
+40.2
+],
+[
+"keraniganj",
+47.5
+]
+]
+},
+{
+"code": "A-137",
+"from": "Balughat",
+"to": "Sayedabad",
+"km": 14.6,
+"stops": [
+[
+"sayedabad",
+0.0
+],
+[
+"motijheel",
+2.3
+],
+[
+"ubl",
+3.4
+],
+[
+"press_club",
+4.0
+],
+[
+"shahbagh",
+5.2
+],
+[
+"farmgate",
+7.5
+],
+[
+"balughat",
+14.6
+]
+]
+},
+{
+"code": "A-138",
+"from": "Uttara (Raniganj)",
+"to": "Sadarghat",
+"km": 23.3,
+"stops": [
+[
+"uttara_raniganj",
+0.0
+],
+[
+"notun_bazar",
+11.8
+],
+[
+"rampura",
+15.2
+],
+[
+"malibagh",
+18.5
+],
+[
+"kakrail",
+19.3
+],
+[
+"gulistan",
+21.0
+],
+[
+"sadarghat",
+23.3
+]
+]
+},
+{
+"code": "A-141",
+"from": "Banasree",
+"to": "Mohammadpur Shia Mosque",
+"km": 18.2,
+"stops": [
+[
+"banasree",
+0.0
+],
+[
+"rampura",
+2.5
+],
+[
+"gulshan_1",
+7.8
+],
+[
+"mohakhali",
+10.2
+],
+[
+"agargaon",
+14.1
+],
+[
+"shyamoli",
+16.7
+],
+[
+"mohammadpur",
+18.2
+]
+]
+},
+{
+"code": "A-142",
+"from": "Pirjangi Mazar",
+"to": "Notun Bazar",
+"km": 16.7,
+"stops": [
+[
+"kamalapur",
+0.0
+],
+[
+"motijheel",
+1.5
+],
+[
+"gulistan",
+2.8
+],
+[
+"paltan",
+3.5
+],
+[
+"kakrail",
+5.0
+],
+[
+"malibagh",
+5.9
+],
+[
+"moghbazar",
+7.2
+],
+[
+"banglamotor",
+8.2
+],
+[
+"farmgate",
+9.7
+],
+[
+"mohakhali",
+12.6
+],
+[
+"gulshan_1",
+14.5
+],
+[
+"gulshan_2",
+16.1
+],
+[
+"notun_bazar",
+16.7
+]
+]
+},
+{
+"code": "A-143",
+"from": "Pirjangi Mazar",
+"to": "Notun Bazar",
+"km": 15.0,
+"stops": [
+[
+"kamalapur",
+0.0
+],
+[
+"motijheel",
+1.5
+],
+[
+"gulistan",
+2.8
+],
+[
+"paltan",
+3.5
+],
+[
+"kakrail",
+5.0
+],
+[
+"malibagh",
+5.9
+],
+[
+"moghbazar",
+7.2
+],
+[
+"satrasta",
+8.2
+],
+[
+"nabisco",
+9.5
+],
+[
+"mohakhali",
+10.3
+],
+[
+"titumir_college",
+11.1
+],
+[
+"gulshan_1",
+12.2
+],
+[
+"notun_bazar",
+15.0
+]
+]
+},
+{
+"code": "A-157",
+"from": "Banasree",
+"to": "Mohammadpur",
+"km": 14.0,
+"stops": [
+[
+"banasree",
+0.0
+],
+[
+"mouchak",
+5.8
+],
+[
+"kakrail",
+6.7
+],
+[
+"shahbagh",
+8.8
+],
+[
+"science_lab",
+10.0
+],
+[
+"dhanmondi_15",
+11.1
+],
+[
+"mohammadpur",
+14.0
+]
+]
+},
+{
+"code": "A-160",
+"from": "Mohammadpur (Japan Garden City)",
+"to": "Postogola",
+"km": 16.2,
+"stops": [
+[
+"mohammadpur",
+0.0
+],
+[
+"shyamoli",
+2.8
+],
+[
+"asad_gate",
+4.4
+],
+[
+"science_lab",
+7.1
+],
+[
+"shahbagh",
+8.6
+],
+[
+"kakrail",
+10.1
+],
+[
+"fakirapul",
+11.3
+],
+[
+"motijheel",
+12.4
+],
+[
+"dayaganj_road",
+13.9
+],
+[
+"postogola",
+16.2
+]
+]
+},
+{
+"code": "A-161",
+"from": "Ghatarchar",
+"to": "Dhopkhola",
+"km": 20.5,
+"stops": [
+[
+"ghatarchar",
+0.0
+],
+[
+"mohammadpur",
+6.0
+],
+[
+"dhanmondi_15",
+6.9
+],
+[
+"science_lab",
+9.2
+],
+[
+"new_market",
+9.8
+],
+[
+"azimpur",
+10.9
+],
+[
+"dhopkhola",
+20.5
+]
+]
+},
+{
+"code": "A-166",
+"from": "Mohammadpur (Bus Stand)",
+"to": "Uttara House Building",
+"km": 20.5,
+"stops": [
+[
+"mohammadpur",
+0.0
+],
+[
+"asad_gate",
+2.4
+],
+[
+"farmgate",
+3.9
+],
+[
+"mohakhali",
+7.0
+],
+[
+"titumir_college",
+7.8
+],
+[
+"gulshan_1",
+8.8
+],
+[
+"badda",
+9.7
+],
+[
+"notun_bazar",
+11.1
+],
+[
+"bashundhara",
+13.0
+],
+[
+"nadda",
+13.6
+],
+[
+"kuril",
+14.1
+],
+[
+"khilkhet",
+14.6
+],
+[
+"airport",
+17.2
+],
+[
+"jashimuddin",
+18.0
+],
+[
+"rajlakshmi",
+18.7
+],
+[
+"uttara_hb",
+20.5
+]
+]
+},
+{
+"code": "A-182",
+"from": "Mirpur-14",
+"to": "Chandra",
+"km": 42.5,
+"stops": [
+[
+"mirpur_14",
+0.0
+],
+[
+"mirpur_10",
+2.3
+],
+[
+"mirpur_1",
+4.2
+],
+[
+"priyangon_gate",
+4.8
+],
+[
+"eastern_housing",
+9.0
+],
+[
+"dhour",
+17.5
+],
+[
+"zirabo",
+23.0
+],
+[
+"fantasy_kingdom",
+27.2
+],
+[
+"baipail",
+29.5
+],
+[
+"epz",
+31.0
+],
+[
+"zirani",
+36.0
+],
+[
+"nandan_park",
+40.0
+],
+[
+"chandra",
+42.5
+]
+]
+},
+{
+"code": "A-190",
+"from": "Savar EPZ",
+"to": "Narayanganj Link Road",
+"km": 46.2,
+"stops": [
+[
+"epz",
+0.0
+],
+[
+"gabtoli",
+25.9
+],
+[
+"kallyanpur",
+28.3
+],
+[
+"college_gate",
+29.6
+],
+[
+"farmgate",
+32.4
+],
+[
+"motijheel",
+38.0
+],
+[
+"sayedabad",
+40.0
+],
+[
+"narayanganj",
+46.2
+]
+]
+},
+{
+"code": "A-192",
+"from": "Savar EPZ",
+"to": "Narayanganj Link Road",
+"km": 47.5,
+"stops": [
+[
+"epz",
+0.0
+],
+[
+"savar",
+12.8
+],
+[
+"gabtoli",
+25.9
+],
+[
+"kallyanpur",
+28.3
+],
+[
+"college_gate",
+29.6
+],
+[
+"asad_gate",
+30.5
+],
+[
+"farmgate",
+32.4
+],
+[
+"banglamotor",
+34.0
+],
+[
+"moghbazar",
+35.0
+],
+[
+"malibagh",
+36.3
+],
+[
+"mugda",
+38.7
+],
+[
+"sayedabad",
+40.5
+],
+[
+"jatrabari",
+41.7
+],
+[
+"narayanganj",
+47.5
+]
+]
+},
+{
+"code": "A-202",
+"from": "Savar",
+"to": "Amulia Staff Quarter",
+"km": 43.0,
+"stops": [
+[
+"savar",
+0.0
+],
+[
+"gabtoli",
+13.8
+],
+[
+"mirpur_1",
+16.9
+],
+[
+"mirpur_10",
+18.8
+],
+[
+"mohakhali",
+26.3
+],
+[
+"gulshan_1",
+28.7
+],
+[
+"rampura",
+34.0
+],
+[
+"meradia_bazar",
+39.4
+],
+[
+"amulia_staff_quarter",
+43.0
+]
+]
+},
+{
+"code": "A-207",
+"from": "Tongi (Cherag Ali)",
+"to": "Dhakeshwari",
+"km": 28.0,
+"stops": [
+[
+"tongi",
+0.0
+],
+[
+"azampur",
+7.4
+],
+[
+"mohakhali",
+19.0
+],
+[
+"farmgate",
+21.5
+],
+[
+"asad_gate",
+23.3
+],
+[
+"science_lab",
+25.4
+],
+[
+"new_market",
+26.5
+],
+[
+"azimpur",
+28.0
+]
+]
+},
+{
+"code": "A-219",
+"from": "Fulbaria",
+"to": "Kapasia",
+"km": 66.0,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"paltan",
+1.2
+],
+[
+"kakrail",
+2.0
+],
+[
+"malibagh",
+3.2
+],
+[
+"moghbazar",
+4.2
+],
+[
+"satrasta",
+7.4
+],
+[
+"nabisco",
+8.4
+],
+[
+"mohakhali",
+9.4
+],
+[
+"banani",
+11.1
+],
+[
+"kakoli",
+11.8
+],
+[
+"airport",
+19.8
+],
+[
+"jashimuddin",
+21.0
+],
+[
+"rajlakshmi",
+21.8
+],
+[
+"uttara_hb",
+22.8
+],
+[
+"tongi",
+25.0
+],
+[
+"gazipur_chourasta",
+36.5
+],
+[
+"rajendrapur",
+48.6
+],
+[
+"rajabari",
+58.8
+],
+[
+"kapasia",
+66.0
+]
+]
+},
+{
+"code": "A-220",
+"from": "Fulbaria",
+"to": "Sreepur Bormi",
+"km": 77.5,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"paltan",
+1.2
+],
+[
+"kakrail",
+2.0
+],
+[
+"malibagh",
+3.2
+],
+[
+"moghbazar",
+4.2
+],
+[
+"satrasta",
+7.4
+],
+[
+"nabisco",
+8.4
+],
+[
+"mohakhali",
+9.4
+],
+[
+"banani",
+11.1
+],
+[
+"kakoli",
+11.8
+],
+[
+"airport",
+19.8
+],
+[
+"jashimuddin",
+21.0
+],
+[
+"rajlakshmi",
+21.8
+],
+[
+"uttara_hb",
+22.8
+],
+[
+"tongi",
+25.0
+],
+[
+"gazipur_chourasta",
+36.5
+],
+[
+"rajendrapur",
+48.6
+],
+[
+"hotapara",
+52.3
+],
+[
+"bagher_bazar",
+57.3
+],
+[
+"mawna_chourasta",
+60.0
+],
+[
+"sreepur",
+70.6
+],
+[
+"bormi",
+77.5
+]
+]
+},
+{
+"code": "A-221",
+"from": "Fulbaria",
+"to": "Kaliakair",
+"km": 57.8,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"moghbazar",
+4.2
+],
+[
+"mohakhali",
+9.4
+],
+[
+"banani",
+11.1
+],
+[
+"airport",
+19.8
+],
+[
+"tongi",
+25.0
+],
+[
+"gazipur_chourasta",
+36.5
+],
+[
+"konabari",
+43.8
+],
+[
+"safipur",
+48.6
+],
+[
+"chandra",
+53.1
+],
+[
+"kaliakair",
+57.8
+]
+]
+},
+{
+"code": "A-222",
+"from": "Fulbaria",
+"to": "Gazipur",
+"km": 41.5,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"paltan",
+1.2
+],
+[
+"kakrail",
+2.0
+],
+[
+"malibagh",
+3.2
+],
+[
+"moghbazar",
+4.2
+],
+[
+"satrasta",
+7.4
+],
+[
+"mohakhali",
+9.4
+],
+[
+"banani",
+10.5
+],
+[
+"kakoli",
+11.1
+],
+[
+"airport",
+19.8
+],
+[
+"jashimuddin",
+21.0
+],
+[
+"rajlakshmi",
+21.8
+],
+[
+"uttara_hb",
+22.8
+],
+[
+"tongi",
+25.0
+],
+[
+"gazipur_chourasta",
+36.5
+],
+[
+"gazipur",
+41.5
+]
+]
+},
+{
+"code": "A-224",
+"from": "Fulbaria",
+"to": "Paturia",
+"km": 92.3,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"press_club",
+0.7
+],
+[
+"shahbagh",
+3.4
+],
+[
+"science_lab",
+4.9
+],
+[
+"kalabagan",
+6.7
+],
+[
+"asad_gate",
+8.3
+],
+[
+"technical",
+11.3
+],
+[
+"gabtoli",
+12.3
+],
+[
+"manikganj",
+65.0
+],
+[
+"paturia",
+92.3
+]
+]
+},
+{
+"code": "A-225",
+"from": "Sayedabad",
+"to": "Gazipur",
+"km": 42.0,
+"stops": [
+[
+"sayedabad",
+0.0
+],
+[
+"malibagh",
+4.0
+],
+[
+"satrasta",
+8.0
+],
+[
+"mohakhali",
+12.0
+],
+[
+"banani",
+13.5
+],
+[
+"kakoli",
+14.2
+],
+[
+"airport",
+20.0
+],
+[
+"jashimuddin",
+21.2
+],
+[
+"uttara_hb",
+22.5
+],
+[
+"tongi",
+24.0
+],
+[
+"cherag_ali",
+27.0
+],
+[
+"board_bazar",
+31.0
+],
+[
+"gazipur_chourasta",
+37.0
+],
+[
+"gazipur",
+42.0
+]
+]
+},
+{
+"code": "A-228",
+"from": "Sayedabad",
+"to": "Narayanganj",
+"km": 15.8,
+"stops": [
+[
+"sayedabad",
+0.0
+],
+[
+"jatrabari",
+1.0
+],
+[
+"postogola",
+3.0
+],
+[
+"narayanganj",
+15.8
+]
+]
+},
+{
+"code": "A-234",
+"from": "Madanganj",
+"to": "Azimpur",
+"km": 33.1,
+"stops": [
+[
+"madanganj",
+0.0
+],
+[
+"sayedabad",
+25.9
+],
+[
+"gulistan",
+27.9
+],
+[
+"press_club",
+28.9
+],
+[
+"shahbagh",
+30.6
+],
+[
+"new_market",
+32.5
+],
+[
+"azimpur",
+33.1
+]
+]
+},
+{
+"code": "A-236",
+"from": "Sayedabad",
+"to": "Narayanganj",
+"km": 16.2,
+"stops": [
+[
+"sayedabad",
+0.0
+],
+[
+"jatrabari",
+0.8
+],
+[
+"shonir_akhra",
+2.6
+],
+[
+"rayerbag",
+3.5
+],
+[
+"narayanganj",
+6.0
+]
+]
+},
+{
+"code": "A-240",
+"from": "Kanchpur",
+"to": "Tongi Bastuhara",
+"km": 36.0,
+"stops": [
+[
+"kanchpur",
+0.0
+],
+[
+"sayedabad",
+9.0
+],
+[
+"malibagh",
+14.9
+],
+[
+"notun_bazar",
+20.8
+],
+[
+"airport",
+27.3
+],
+[
+"tongi",
+31.4
+]
+]
+},
+{
+"code": "A-243",
+"from": "Dhaleshwar",
+"to": "Tongi (Bastuhara)",
+"km": 31.7,
+"stops": [
+[
+"dhaleshwar",
+0.0
+],
+[
+"jatrabari",
+4.5
+],
+[
+"malibagh",
+10.6
+],
+[
+"progoti_sarani",
+15.9
+],
+[
+"abdullahpur",
+26.6
+],
+[
+"tongi",
+31.7
+]
+]
+},
+{
+"code": "A-245",
+"from": "Madanpur",
+"to": "Abdullahpur",
+"km": 36.5,
+"stops": [
+[
+"madanpur",
+0.0
+],
+[
+"motijheel",
+16.1
+],
+[
+"malibagh",
+18.7
+],
+[
+"moghbazar",
+19.9
+],
+[
+"mohakhali",
+23.4
+],
+[
+"kakoli",
+25.2
+],
+[
+"abdullahpur",
+36.5
+]
+]
+},
+{
+"code": "A-249",
+"from": "Fulbaria",
+"to": "Khashiakhali Beribadh",
+"km": 52.5,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"nayabazar",
+1.4
+],
+[
+"jinjira",
+4.0
+],
+[
+"konakhola",
+8.6
+],
+[
+"ramer_kanda",
+12.5
+],
+[
+"syedpur",
+16.0
+],
+[
+"kharshur",
+23.5
+],
+[
+"tikorpur",
+28.0
+],
+[
+"agla_bazar",
+29.2
+],
+[
+"boxnagar",
+33.0
+],
+[
+"shurganj",
+34.8
+],
+[
+"bagmara",
+35.2
+],
+[
+"nawabganj",
+36.1
+],
+[
+"majhir_kanda",
+39.4
+],
+[
+"bandura",
+42.0
+],
+[
+"baruakhali",
+47.8
+],
+[
+"khashiakhali_beribadh",
+52.5
+]
+]
+},
+{
+"code": "A-252",
+"from": "Bhulta",
+"to": "Science Lab",
+"km": 31.3,
+"stops": [
+[
+"bhulta",
+0.0
+],
+[
+"jatrabari",
+21.1
+],
+[
+"gulistan",
+24.2
+],
+[
+"shahbagh",
+26.9
+],
+[
+"kalabagan",
+30.4
+],
+[
+"science_lab",
+31.3
+]
+]
+},
+{
+"code": "A-255",
+"from": "Sayedabad",
+"to": "Sonargaon (Meghna Ghat)",
+"km": 25.9,
+"stops": [
+[
+"sayedabad",
+0.0
+],
+[
+"jatrabari",
+1.1
+],
+[
+"kanchpur",
+10.3
+],
+[
+"madanpur",
+13.9
+],
+[
+"sonargaon",
+21.7
+],
+[
+"meghna_ghat",
+25.9
+]
+]
+},
+{
+"code": "A-256",
+"from": "Chankharpul",
+"to": "Meghna Ghat",
+"km": 29.3,
+"stops": [
+[
+"chankharpul",
+0.0
+],
+[
+"gulistan",
+2.0
+],
+[
+"jatrabari",
+5.4
+],
+[
+"kanchpur",
+14.8
+],
+[
+"madanpur",
+18.0
+],
+[
+"sonargaon",
+25.8
+],
+[
+"meghna_ghat",
+29.3
+]
+]
+},
+{
+"code": "A-257",
+"from": "Kanchpur Bridge",
+"to": "Board Bazar",
+"km": 40.9,
+"stops": [
+[
+"kanchpur",
+0.0
+],
+[
+"motijheel",
+13.4
+],
+[
+"malibagh",
+16.4
+],
+[
+"progoti_sarani",
+22.4
+],
+[
+"airport",
+29.5
+],
+[
+"abdullahpur",
+33.1
+],
+[
+"board_bazar",
+40.9
+]
+]
+},
+{
+"code": "A-259",
+"from": "Palashi",
+"to": "Meghna Ghat",
+"km": 33.4,
+"stops": [
+[
+"palashi",
+0.0
+],
+[
+"azimpur",
+0.9
+],
+[
+"shahbagh",
+3.4
+],
+[
+"gulistan",
+6.1
+],
+[
+"jatrabari",
+9.4
+],
+[
+"shonir_akhra",
+11.0
+],
+[
+"meghna_ghat",
+33.4
+]
+]
+},
+{
+"code": "A-260",
+"from": "Fulbaria Veterinary Hospital",
+"to": "Dhamrai",
+"km": 42.0,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"chankharpul",
+1.5
+],
+[
+"azimpur",
+5.1
+],
+[
+"asad_gate",
+8.0
+],
+[
+"technical",
+11.0
+],
+[
+"gabtoli",
+12.0
+],
+[
+"dhamrai",
+42.0
+]
+]
+},
+{
+"code": "A-264",
+"from": "Mirpur Zoo",
+"to": "Keraniganj",
+"km": 17.2,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+2.7
+],
+[
+"farmgate",
+9.0
+],
+[
+"gulistan",
+14.2
+],
+[
+"nayabazar",
+15.7
+],
+[
+"keraniganj",
+17.2
+]
+]
+},
+{
+"code": "A-265",
+"from": "Jagannath University",
+"to": "Chandra",
+"km": 55.3,
+"stops": [
+[
+"sadarghat",
+0.0
+],
+[
+"gulistan",
+2.0
+],
+[
+"paltan",
+3.2
+],
+[
+"kakrail",
+4.5
+],
+[
+"moghbazar",
+7.0
+],
+[
+"mohakhali",
+11.0
+],
+[
+"airport",
+20.0
+],
+[
+"tongi",
+27.0
+],
+[
+"gazipur",
+38.0
+],
+[
+"konabari",
+45.0
+],
+[
+"safipur",
+51.0
+],
+[
+"chandra",
+55.3
+]
+]
+},
+{
+"code": "A-266",
+"from": "Jagannath University",
+"to": "Chandra",
+"km": 55.3,
+"stops": [
+[
+"sadarghat",
+0.0
+],
+[
+"gulistan",
+2.0
+],
+[
+"paltan",
+3.2
+],
+[
+"kakrail",
+4.5
+],
+[
+"moghbazar",
+7.0
+],
+[
+"mohakhali",
+11.0
+],
+[
+"airport",
+20.0
+],
+[
+"tongi",
+27.0
+],
+[
+"gazipur",
+38.0
+],
+[
+"konabari",
+45.0
+],
+[
+"safipur",
+51.0
+],
+[
+"chandra",
+55.3
+]
+]
+},
+{
+"code": "A-270",
+"from": "Bosila",
+"to": "Kamarpara",
+"km": 29.2,
+"stops": [
+[
+"bosila",
+0.0
+],
+[
+"asad_gate",
+3.0
+],
+[
+"shyamoli",
+4.8
+],
+[
+"kallyanpur",
+5.13
+],
+[
+"technical",
+6.05
+],
+[
+"mirpur_1",
+8.5
+],
+[
+"mirpur_2",
+9.8
+],
+[
+"mirpur_10",
+10.3
+],
+[
+"mirpur_11",
+11.3
+],
+[
+"kalshi",
+15.0
+],
+[
+"sheora",
+19.4
+],
+[
+"airport",
+23.4
+],
+[
+"jashimuddin",
+24.6
+],
+[
+"rajlakshmi",
+25.4
+],
+[
+"uttara_hb",
+26.2
+],
+[
+"abdullahpur",
+27.1
+],
+[
+"kamarpara",
+29.2
+]
+]
+},
+{
+"code": "A-271",
+"from": "Gabtoli",
+"to": "Gazipur",
+"km": 36.7,
+"stops": [
+[
+"gabtoli",
+0.0
+],
+[
+"mirpur_1",
+2.0
+],
+[
+"mirpur_2",
+3.8
+],
+[
+"mirpur_10",
+4.8
+],
+[
+"kalshi",
+9.5
+],
+[
+"khilkhet",
+15.0
+],
+[
+"airport",
+18.0
+],
+[
+"abdullahpur",
+21.7
+],
+[
+"gazipur",
+36.7
+]
+]
+},
+{
+"code": "A-273",
+"from": "Gabtoli",
+"to": "Rampura",
+"km": 26.5,
+"stops": [
+[
+"gabtoli",
+0.0
+],
+[
+"technical",
+1.8
+],
+[
+"mirpur_1",
+3.6
+],
+[
+"mirpur_2",
+4.9
+],
+[
+"mirpur_10",
+5.4
+],
+[
+"mirpur_11",
+6.4
+],
+[
+"kalshi",
+9.9
+],
+[
+"ecb_chattar",
+11.7
+],
+[
+"kakoli",
+15.6
+],
+[
+"mohakhali",
+17.1
+],
+[
+"gulshan_1",
+18.9
+],
+[
+"badda",
+21.4
+],
+[
+"meradia_bazar",
+26.5
+]
+]
+},
+{
+"code": "A-278",
+"from": "Mirpur-1 (Sony Cinema Hall)",
+"to": "Beraid",
+"km": 21.0,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"mirpur_2",
+1.3
+],
+[
+"kachukhet",
+6.0
+],
+[
+"sainik_club",
+7.2
+],
+[
+"banani",
+8.0
+],
+[
+"mohakhali",
+10.5
+],
+[
+"gulshan_1",
+12.2
+],
+[
+"badda",
+13.7
+],
+[
+"notun_bazar",
+15.0
+],
+[
+"beraid",
+21.0
+]
+]
+},
+{
+"code": "A-280",
+"from": "Mirpur DOHS",
+"to": "Motijheel",
+"km": 18.9,
+"stops": [
+[
+"mirpur_dohs",
+0.0
+],
+[
+"kalshi",
+3.0
+],
+[
+"ecb_chattar",
+4.0
+],
+[
+"cantonment_signal_gate",
+6.0
+],
+[
+"workshop",
+9.0
+],
+[
+"farmgate",
+12.0
+],
+[
+"shahbagh",
+14.3
+],
+[
+"gulistan",
+17.1
+],
+[
+"motijheel",
+18.9
+]
+]
+},
+{
+"code": "A-285",
+"from": "Mirpur Zoo",
+"to": "Keraniganj (New Jail)",
+"km": 21.0,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+2.7
+],
+[
+"shyamoli",
+5.4
+],
+[
+"asad_gate",
+7.2
+],
+[
+"farmgate",
+9.0
+],
+[
+"press_club",
+12.6
+],
+[
+"gulistan",
+14.2
+],
+[
+"tantibazar",
+15.7
+],
+[
+"babubazar",
+16.9
+],
+[
+"chunkutia",
+18.0
+],
+[
+"keraniganj",
+21.0
+]
+]
+},
+{
+"code": "A-292",
+"from": "Mohammadpur Shia Mosque",
+"to": "Nabinagar (Savar)",
+"km": 40.0,
+"stops": [
+[
+"mohammadpur",
+0.0
+],
+[
+"shyamoli",
+1.5
+],
+[
+"agargaon",
+4.1
+],
+[
+"mohakhali",
+8.0
+],
+[
+"banani",
+9.8
+],
+[
+"airport",
+17.3
+],
+[
+"uttara_hb",
+19.5
+],
+[
+"abdullahpur",
+20.8
+],
+[
+"dhour",
+25.2
+],
+[
+"ashulia",
+28.4
+],
+[
+"nabinagar",
+40.0
+]
+]
+},
+{
+"code": "A-294",
+"from": "Japan Garden City",
+"to": "Dhour",
+"km": 25.2,
+"stops": [
+[
+"mohammadpur",
+0.0
+],
+[
+"shyamoli",
+1.5
+],
+[
+"agargaon",
+4.1
+],
+[
+"mohakhali",
+8.0
+],
+[
+"kakoli",
+9.8
+],
+[
+"airport",
+17.3
+],
+[
+"uttara_hb",
+19.5
+],
+[
+"dhour",
+25.2
+]
+]
+},
+{
+"code": "A-295",
+"from": "Mirpur-12",
+"to": "Mawa",
+"km": 53.0,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_10",
+3.0
+],
+[
+"bijoy_sarani",
+9.4
+],
+[
+"farmgate",
+9.9
+],
+[
+"gulistan",
+15.0
+],
+[
+"babubazar",
+18.0
+],
+[
+"mawa_ghat",
+53.0
+]
+]
+},
+{
+"code": "A-299",
+"from": "Atibazar",
+"to": "Dhour",
+"km": 29.0,
+"stops": [
+[
+"atibazar",
+0.0
+],
+[
+"mohammadpur",
+5.0
+],
+[
+"farmgate",
+8.0
+],
+[
+"kakoli",
+13.0
+],
+[
+"airport",
+20.0
+],
+[
+"uttara_hb",
+23.0
+],
+[
+"dhour",
+29.0
+]
+]
+},
+{
+"code": "A-301",
+"from": "Japan Garden City",
+"to": "Dhour",
+"km": 29.5,
+"stops": [
+[
+"mohammadpur",
+0.0
+],
+[
+"shyamoli",
+1.5
+],
+[
+"agargaon",
+3.5
+],
+[
+"shewrapara",
+5.2
+],
+[
+"mirpur_10",
+7.1
+],
+[
+"kalshi",
+11.8
+],
+[
+"ecb_chattar",
+13.6
+],
+[
+"airport",
+20.3
+],
+[
+"abdullahpur",
+24.0
+],
+[
+"dhour",
+29.5
+]
+]
+},
+{
+"code": "A-302",
+"from": "Banasree (Meradia)",
+"to": "Savar",
+"km": 26.7,
+"stops": [
+[
+"banasree",
+0.0
+],
+[
+"rampura",
+1.0
+],
+[
+"gulshan_1",
+3.5
+],
+[
+"mohakhali",
+5.3
+],
+[
+"agargaon",
+9.2
+],
+[
+"shyamoli",
+11.2
+],
+[
+"kallyanpur",
+11.7
+],
+[
+"gabtoli",
+13.2
+],
+[
+"aminbazar",
+14.7
+],
+[
+"savar",
+26.7
+]
+]
+},
+{
+"code": "A-304",
+"from": "Bosila",
+"to": "Dhour",
+"km": 32.2,
+"stops": [
+[
+"bosila",
+0.0
+],
+[
+"asad_gate",
+3.0
+],
+[
+"shyamoli",
+4.8
+],
+[
+"kallyanpur",
+5.13
+],
+[
+"technical",
+6.05
+],
+[
+"mirpur_1",
+8.5
+],
+[
+"mirpur_2",
+9.8
+],
+[
+"mirpur_10",
+10.3
+],
+[
+"mirpur_11",
+11.3
+],
+[
+"kalshi",
+15.0
+],
+[
+"sheora",
+19.4
+],
+[
+"airport",
+23.4
+],
+[
+"jashimuddin",
+24.6
+],
+[
+"abdullahpur",
+27.1
+],
+[
+"kamarpara",
+29.2
+],
+[
+"dhour",
+32.2
+]
+]
+},
+{
+"code": "A-307",
+"from": "Mirpur-14",
+"to": "EPZ",
+"km": 32.7,
+"stops": [
+[
+"mirpur_14",
+0.0
+],
+[
+"mirpur_10",
+2.1
+],
+[
+"mirpur_2",
+3.6
+],
+[
+"mirpur_1",
+4.6
+],
+[
+"gabtoli",
+6.6
+],
+[
+"savar",
+20.1
+],
+[
+"nabinagar",
+28.1
+],
+[
+"epz",
+32.7
+]
+]
+},
+{
+"code": "A-309",
+"from": "Sadarghat",
+"to": "EPZ",
+"km": 41.7,
+"stops": [
+[
+"sadarghat",
+0.0
+],
+[
+"gulistan",
+2.5
+],
+[
+"paltan",
+3.5
+],
+[
+"shahbagh",
+5.8
+],
+[
+"science_lab",
+7.1
+],
+[
+"asad_gate",
+9.6
+],
+[
+"gabtoli",
+15.0
+],
+[
+"savar",
+28.5
+],
+[
+"nabinagar",
+37.0
+],
+[
+"epz",
+41.7
+]
+]
+},
+{
+"code": "A-310",
+"from": "Mirpur Rupnagar",
+"to": "Sayedabad",
+"km": 21.6,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+2.6
+],
+[
+"mirpur_10",
+3.5
+],
+[
+"kazipara",
+4.9
+],
+[
+"shewrapara",
+5.5
+],
+[
+"farmgate",
+10.2
+],
+[
+"paltan",
+14.7
+],
+[
+"motijheel",
+15.5
+],
+[
+"kamalapur",
+17.6
+],
+[
+"sayedabad",
+19.9
+]
+]
+},
+{
+"code": "A-314",
+"from": "Hemayetpur",
+"to": "Demra Staff Quarter",
+"km": 38.8,
+"stops": [
+[
+"hemayetpur",
+0.0
+],
+[
+"gabtoli",
+7.2
+],
+[
+"technical",
+8.7
+],
+[
+"mirpur_1",
+10.5
+],
+[
+"mirpur_2",
+11.8
+],
+[
+"mirpur_6",
+13.1
+],
+[
+"mirpur_11",
+14.6
+],
+[
+"kalshi",
+18.3
+],
+[
+"ecb_chattar",
+20.1
+],
+[
+"kuril",
+22.8
+],
+[
+"rampura",
+29.8
+],
+[
+"banasree",
+30.8
+],
+[
+"meradia_bazar",
+32.8
+],
+[
+"demra_staff_quarter",
+38.8
+]
+]
+},
+{
+"code": "A-317",
+"from": "Diabari",
+"to": "Postogola",
+"km": 27.3,
+"stops": [
+[
+"diabari",
+0.0
+],
+[
+"mascot_plaza",
+2.5
+],
+[
+"uttara_hb",
+2.5
+],
+[
+"rajlakshmi",
+3.2
+],
+[
+"jashimuddin",
+3.8
+],
+[
+"airport",
+4.5
+],
+[
+"kuril",
+8.5
+],
+[
+"bashundhara",
+10.2
+],
+[
+"notun_bazar",
+12.1
+],
+[
+"badda",
+14.6
+],
+[
+"rampura",
+16.7
+],
+[
+"malibagh",
+20.0
+],
+[
+"khilgaon_flyover",
+20.7
+],
+[
+"mugda",
+22.4
+],
+[
+"sayedabad",
+23.4
+],
+[
+"jatrabari",
+24.8
+],
+[
+"postogola",
+27.3
+]
+]
+},
+{
+"code": "A-319",
+"from": "Mirpur-12",
+"to": "Kanchpur Bridge",
+"km": 30.7,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+4.6
+],
+[
+"mirpur_10",
+5.6
+],
+[
+"kazipara",
+7.1
+],
+[
+"farmgate",
+12.4
+],
+[
+"gulistan",
+17.4
+],
+[
+"sayedabad",
+20.4
+],
+[
+"jatrabari",
+21.3
+],
+[
+"kanchpur",
+30.7
+]
+]
+},
+{
+"code": "A-320",
+"from": "Mirpur Zoo",
+"to": "Jatrabari",
+"km": 27.0,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"mirpur_2",
+2.6
+],
+[
+"mirpur_10",
+3.2
+],
+[
+"mirpur_11",
+4.2
+],
+[
+"kalshi",
+8.8
+],
+[
+"zillur_rahman_flyover",
+10.5
+],
+[
+"kuril",
+13.5
+],
+[
+"notun_bazar",
+16.2
+],
+[
+"badda",
+17.3
+],
+[
+"rampura",
+19.3
+],
+[
+"malibagh",
+21.0
+],
+[
+"mugda",
+24.0
+],
+[
+"sayedabad",
+26.0
+],
+[
+"jatrabari",
+27.0
+]
+]
+},
+{
+"code": "A-324",
+"from": "Bosila",
+"to": "Amulia Staff Quarter",
+"km": 23.4,
+"stops": [
+[
+"bosila",
+0.0
+],
+[
+"mohammadpur",
+1.3
+],
+[
+"asad_gate",
+3.0
+],
+[
+"bijoy_sarani",
+5.7
+],
+[
+"mohakhali",
+8.2
+],
+[
+"gulshan_1",
+10.0
+],
+[
+"badda",
+12.0
+],
+[
+"rampura",
+14.0
+],
+[
+"banasree",
+15.0
+],
+[
+"trimohoni",
+17.5
+],
+[
+"nardapara_bridge",
+20.0
+],
+[
+"monthahajir_mor",
+20.8
+],
+[
+"amulia_staff_quarter",
+23.4
+]
+]
+},
+{
+"code": "A-327",
+"from": "Mirpur-14",
+"to": "Motijheel",
+"km": 13.5,
+"stops": [
+[
+"mirpur_14",
+0.0
+],
+[
+"kachukhet",
+1.0
+],
+[
+"farmgate",
+6.5
+],
+[
+"kawran_bazar",
+7.5
+],
+[
+"shahbagh",
+8.5
+],
+[
+"gulistan",
+11.3
+],
+[
+"motijheel",
+13.5
+]
+]
+},
+{
+"code": "A-329",
+"from": "Bosila",
+"to": "Signboard",
+"km": 20.8,
+"stops": [
+[
+"bosila",
+0.0
+],
+[
+"mohammadpur",
+1.8
+],
+[
+"asad_gate",
+3.8
+],
+[
+"shukrabad",
+6.5
+],
+[
+"new_market",
+8.6
+],
+[
+"azimpur",
+9.4
+],
+[
+"chankharpul",
+11.1
+],
+[
+"shonir_akhra",
+17.1
+],
+[
+"signboard",
+20.8
+]
+]
+},
+{
+"code": "A-330",
+"from": "Narayanganj",
+"to": "Diabari",
+"km": 31.8,
+"stops": [
+[
+"narayanganj",
+0.0
+],
+[
+"shonir_akhra",
+3.4
+],
+[
+"jatrabari",
+4.0
+],
+[
+"sayedabad",
+5.0
+],
+[
+"motijheel",
+7.0
+],
+[
+"paltan",
+8.7
+],
+[
+"malibagh",
+10.2
+],
+[
+"moghbazar",
+11.2
+],
+[
+"mohakhali",
+15.7
+],
+[
+"kakoli",
+17.4
+],
+[
+"ecb_chattar",
+21.5
+],
+[
+"mirpur_11",
+24.5
+],
+[
+"mirpur_12",
+25.5
+],
+[
+"mirpur_2",
+29.0
+],
+[
+"mirpur_1",
+30.3
+],
+[
+"diabari",
+31.8
+]
+]
+},
+{
+"code": "A-331",
+"from": "Nandan Park",
+"to": "Signboard",
+"km": 58.6,
+"stops": [
+[
+"nandan_park",
+0.0
+],
+[
+"epz",
+9.6
+],
+[
+"nabinagar",
+14.1
+],
+[
+"savar",
+22.2
+],
+[
+"hemayetpur",
+28.3
+],
+[
+"gabtoli",
+35.9
+],
+[
+"shyamoli",
+39.1
+],
+[
+"asad_gate",
+40.7
+],
+[
+"farmgate",
+42.7
+],
+[
+"banglamotor",
+44.7
+],
+[
+"shahbagh",
+45.7
+],
+[
+"press_club",
+47.5
+],
+[
+"paltan",
+48.0
+],
+[
+"gulistan",
+48.5
+],
+[
+"motijheel",
+50.3
+],
+[
+"tikatuli",
+51.4
+],
+[
+"sayedabad",
+52.6
+],
+[
+"jatrabari",
+53.6
+],
+[
+"shonir_akhra",
+55.2
+],
+[
+"signboard",
+58.6
+]
+]
+},
+{
+"code": "A-333",
+"from": "Mirpur-14",
+"to": "Nandan Park",
+"km": 39.8,
+"stops": [
+[
+"mirpur_14",
+0.0
+],
+[
+"mirpur_10",
+2.1
+],
+[
+"mirpur_1",
+4.0
+],
+[
+"dhour",
+17.3
+],
+[
+"ashulia",
+20.5
+],
+[
+"fantasy_kingdom",
+27.0
+],
+[
+"epz",
+30.8
+],
+[
+"nandan_park",
+39.8
+]
+]
+},
+{
+"code": "A-341",
+"from": "Signboard",
+"to": "Baipail",
+"km": 48.7,
+"stops": [
+[
+"signboard",
+0.0
+],
+[
+"shonir_akhra",
+3.4
+],
+[
+"jatrabari",
+3.9
+],
+[
+"chankharpul",
+9.0
+],
+[
+"bakshibazar",
+9.8
+],
+[
+"azimpur",
+10.3
+],
+[
+"new_market",
+11.8
+],
+[
+"kalabagan",
+13.4
+],
+[
+"asad_gate",
+14.7
+],
+[
+"farmgate",
+15.6
+],
+[
+"bijoy_sarani",
+16.8
+],
+[
+"mohakhali",
+18.8
+],
+[
+"banani",
+20.6
+],
+[
+"airport",
+28.1
+],
+[
+"uttara_hb",
+30.3
+],
+[
+"abdullahpur",
+31.6
+],
+[
+"dhour",
+37.1
+],
+[
+"fantasy_kingdom",
+46.4
+],
+[
+"baipail",
+48.7
+]
+]
+},
+{
+"code": "A-344",
+"from": "Mirpur Zoo",
+"to": "Ikuria",
+"km": 23.7,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"mirpur_2",
+2.8
+],
+[
+"mirpur_10",
+3.4
+],
+[
+"kazipara",
+4.8
+],
+[
+"shewrapara",
+5.5
+],
+[
+"agargaon",
+7.2
+],
+[
+"farmgate",
+10.1
+],
+[
+"banglamotor",
+11.7
+],
+[
+"moghbazar",
+12.7
+],
+[
+"mouchak",
+13.8
+],
+[
+"kamalapur",
+16.5
+],
+[
+"motijheel",
+17.5
+],
+[
+"sayedabad",
+19.2
+],
+[
+"jatrabari",
+20.2
+],
+[
+"postogola",
+22.2
+],
+[
+"ikuria",
+23.7
+]
+]
+},
+{
+"code": "A-346",
+"from": "Kamarpara",
+"to": "Notre Dame College",
+"km": 25.0,
+"stops": [
+[
+"kamarpara",
+0.0
+],
+[
+"abdullahpur",
+2.2
+],
+[
+"airport",
+5.7
+],
+[
+"kakoli",
+12.2
+],
+[
+"mohakhali",
+13.7
+],
+[
+"moghbazar",
+18.9
+],
+[
+"kakrail",
+21.1
+],
+[
+"paltan",
+22.7
+],
+[
+"motijheel",
+25.0
+]
+]
+},
+{
+"code": "A-354",
+"from": "Azimpur",
+"to": "Nandan Park",
+"km": 50.5,
+"stops": [
+[
+"azimpur",
+0.0
+],
+[
+"new_market",
+0.9
+],
+[
+"science_lab",
+1.8
+],
+[
+"kalabagan",
+2.8
+],
+[
+"asad_gate",
+5.1
+],
+[
+"urojahaj_crossing",
+5.8
+],
+[
+"mohakhali",
+8.5
+],
+[
+"banani",
+10.3
+],
+[
+"kakoli",
+11.0
+],
+[
+"kurmitola_general_hospital",
+13.3
+],
+[
+"airport",
+18.2
+],
+[
+"jashimuddin",
+19.4
+],
+[
+"uttara_hb",
+20.8
+],
+[
+"abdullahpur",
+21.6
+],
+[
+"ashulia",
+30.6
+],
+[
+"nandan_park",
+50.5
+]
+]
+},
+{
+"code": "A-355",
+"from": "Kuril Bishwa Road",
+"to": "Azimpur",
+"km": 17.5,
+"stops": [
+[
+"kuril",
+0.0
+],
+[
+"notun_bazar",
+3.4
+],
+[
+"badda",
+5.5
+],
+[
+"gulshan_1",
+6.5
+],
+[
+"mohakhali",
+8.5
+],
+[
+"farmgate",
+11.4
+],
+[
+"shahbagh",
+13.8
+],
+[
+"science_lab",
+15.3
+],
+[
+"new_market",
+15.9
+],
+[
+"azimpur",
+17.5
+]
+]
+},
+{
+"code": "A-356",
+"from": "Azimpur",
+"to": "Dhour",
+"km": 29.9,
+"stops": [
+[
+"azimpur",
+0.0
+],
+[
+"new_market",
+0.8
+],
+[
+"kalabagan",
+2.9
+],
+[
+"asad_gate",
+4.1
+],
+[
+"shyamoli",
+5.6
+],
+[
+"technical",
+7.4
+],
+[
+"mirpur_1",
+9.4
+],
+[
+"mirpur_10",
+11.9
+],
+[
+"mirpur_12",
+13.9
+],
+[
+"kalshi",
+15.9
+],
+[
+"kurmitola_general_hospital",
+17.9
+],
+[
+"airport",
+22.8
+],
+[
+"abdullahpur",
+24.8
+],
+[
+"kamarpara",
+26.9
+],
+[
+"dhour",
+29.9
+]
+]
+},
+{
+"code": "A-362",
+"from": "Dhour",
+"to": "Madanpur",
+"km": 38.5,
+"stops": [
+[
+"dhour",
+0.0
+],
+[
+"abdullahpur",
+5.1
+],
+[
+"airport",
+8.6
+],
+[
+"kuril",
+12.4
+],
+[
+"badda",
+17.0
+],
+[
+"rampura",
+19.0
+],
+[
+"meradia_bazar",
+22.0
+],
+[
+"demra_staff_quarter",
+28.5
+],
+[
+"sultana_kamal_bridge",
+30.5
+],
+[
+"tarabo_bishwa_road",
+32.5
+],
+[
+"kanchpur",
+35.0
+],
+[
+"madanpur",
+38.5
+]
+]
+},
+{
+"code": "A-365",
+"from": "Nabinagar",
+"to": "Dhour",
+"km": 45.2,
+"stops": [
+[
+"nabinagar",
+0.0
+],
+[
+"savar",
+8.0
+],
+[
+"gabtoli",
+21.5
+],
+[
+"mirpur_1",
+23.5
+],
+[
+"mirpur_2",
+24.8
+],
+[
+"mirpur_10",
+25.8
+],
+[
+"kalshi",
+29.7
+],
+[
+"zillur_rahman_flyover",
+30.1
+],
+[
+"sheora",
+32.7
+],
+[
+"airport",
+36.6
+],
+[
+"abdullahpur",
+40.1
+],
+[
+"kamarpara",
+42.2
+],
+[
+"dhour",
+45.2
+]
+]
+},
+{
+"code": "A-366",
+"from": "Bosila",
+"to": "Dhour",
+"km": 32.4,
+"stops": [
+[
+"bosila",
+0.0
+],
+[
+"asad_gate",
+3.0
+],
+[
+"shyamoli",
+4.8
+],
+[
+"kallyanpur",
+5.13
+],
+[
+"technical",
+6.05
+],
+[
+"mirpur_1",
+8.5
+],
+[
+"mirpur_2",
+9.8
+],
+[
+"mirpur_10",
+10.3
+],
+[
+"mirpur_11",
+11.3
+],
+[
+"kalshi",
+15.0
+],
+[
+"sheora",
+19.4
+],
+[
+"airport",
+23.4
+],
+[
+"uttara_hb",
+24.7
+],
+[
+"abdullahpur",
+27.3
+],
+[
+"dhour",
+32.4
+]
+]
+},
+{
+"code": "A-367",
+"from": "Bhashantek",
+"to": "Nandan Park",
+"km": 44.8,
+"stops": [
+[
+"bhashantek",
+0.0
+],
+[
+"mirpur_14",
+1.8
+],
+[
+"mirpur_10",
+4.0
+],
+[
+"mirpur_1",
+5.8
+],
+[
+"technical",
+7.7
+],
+[
+"gabtoli",
+8.9
+],
+[
+"hemayetpur",
+16.1
+],
+[
+"savar",
+22.7
+],
+[
+"nabinagar",
+30.7
+],
+[
+"epz",
+35.4
+],
+[
+"nandan_park",
+44.8
+]
+]
+},
+{
+"code": "A-368",
+"from": "Signboard",
+"to": "Fantasy Kingdom",
+"km": 46.3,
+"stops": [
+[
+"signboard",
+0.0
+],
+[
+"jatrabari",
+5.0
+],
+[
+"gulistan",
+7.7
+],
+[
+"paltan",
+8.9
+],
+[
+"kakrail",
+10.3
+],
+[
+"mouchak",
+11.4
+],
+[
+"moghbazar",
+12.7
+],
+[
+"satrasta",
+13.7
+],
+[
+"mohakhali",
+16.8
+],
+[
+"banani",
+18.8
+],
+[
+"sheora",
+22.1
+],
+[
+"khilkhet",
+23.7
+],
+[
+"airport",
+29.4
+],
+[
+"uttara_hb",
+30.5
+],
+[
+"abdullahpur",
+31.6
+],
+[
+"kamarpara",
+33.8
+],
+[
+"fantasy_kingdom",
+46.3
+]
+]
+},
+{
+"code": "A-377",
+"from": "Demra (Bridge)",
+"to": "Nabinagar",
+"km": 46.9,
+"stops": [
+[
+"demra_bridge",
+0.0
+],
+[
+"demra_staff_quarter",
+2.0
+],
+[
+"meradia_notun_rasta",
+8.5
+],
+[
+"banasree",
+11.5
+],
+[
+"mouchak",
+14.0
+],
+[
+"kakrail",
+14.9
+],
+[
+"shahbagh",
+17.0
+],
+[
+"science_lab",
+18.2
+],
+[
+"asad_gate",
+22.2
+],
+[
+"kallyanpur",
+24.5
+],
+[
+"gabtoli",
+25.4
+],
+[
+"savar",
+38.9
+],
+[
+"nabinagar",
+46.9
+]
+]
+},
+{
+"code": "A-378",
+"from": "Demra Staff Quarter",
+"to": "Bosila",
+"km": 23.5,
+"stops": [
+[
+"demra_staff_quarter",
+0.0
+],
+[
+"meradia_bazar",
+8.0
+],
+[
+"rampura",
+10.8
+],
+[
+"mouchak",
+13.3
+],
+[
+"moghbazar",
+14.3
+],
+[
+"banglamotor",
+15.5
+],
+[
+"farmgate",
+17.5
+],
+[
+"asad_gate",
+19.2
+],
+[
+"mohammadpur",
+20.5
+],
+[
+"bosila",
+23.5
+]
+]
+},
+{
+"code": "A-380",
+"from": "Shialbari",
+"to": "Kamalapur (Pirjangi Mazar)",
+"km": 21.3,
+"stops": [
+[
+"shialbari",
+0.0
+],
+[
+"mirpur_10",
+2.0
+],
+[
+"mirpur_11",
+3.0
+],
+[
+"kalshi",
+6.3
+],
+[
+"zillur_rahman_flyover",
+9.8
+],
+[
+"kakoli",
+11.8
+],
+[
+"mohakhali",
+13.6
+],
+[
+"satrasta",
+15.8
+],
+[
+"moghbazar",
+17.3
+],
+[
+"malibagh",
+18.3
+],
+[
+"kakrail",
+19.3
+],
+[
+"fakirapul",
+20.3
+],
+[
+"kamalapur",
+21.3
+]
+]
+},
+{
+"code": "A-381",
+"from": "Gulistan",
+"to": "Bhulta (Gausia)",
+"km": 20.6,
+"stops": [
+[
+"gulistan",
+0.0
+],
+[
+"demra",
+9.5
+],
+[
+"rupshi",
+13.7
+],
+[
+"barpa",
+15.1
+],
+[
+"bhulta",
+20.6
+]
+]
+},
+{
+"code": "A-384",
+"from": "Signboard",
+"to": "Nandan Park",
+"km": 56.5,
+"stops": [
+[
+"signboard",
+0.0
+],
+[
+"jatrabari",
+4.0
+],
+[
+"chankharpul",
+9.3
+],
+[
+"azimpur",
+11.3
+],
+[
+"new_market",
+12.1
+],
+[
+"gabtoli",
+19.7
+],
+[
+"savar",
+34.1
+],
+[
+"nabinagar",
+42.5
+],
+[
+"epz",
+47.0
+],
+[
+"zirani",
+52.0
+],
+[
+"nandan_park",
+56.5
+]
+]
+},
+{
+"code": "A-386",
+"from": "Madanpur",
+"to": "Nandan Park",
+"km": 78.6,
+"stops": [
+[
+"madanpur",
+0.0
+],
+[
+"kanchpur",
+4.0
+],
+[
+"demra",
+9.0
+],
+[
+"meradia_bazar",
+15.6
+],
+[
+"banasree",
+17.6
+],
+[
+"rampura",
+18.6
+],
+[
+"bashundhara",
+23.8
+],
+[
+"kuril",
+24.8
+],
+[
+"ecb_chattar",
+28.4
+],
+[
+"kalshi",
+30.3
+],
+[
+"mirpur_10",
+35.2
+],
+[
+"mirpur_1",
+37.0
+],
+[
+"gabtoli",
+40.1
+],
+[
+"hemayetpur",
+48.1
+],
+[
+"savar",
+54.8
+],
+[
+"epz",
+68.0
+],
+[
+"nandan_park",
+78.6
+]
+]
+},
+{
+"code": "A-387",
+"from": "Kalampur",
+"to": "Victoria Park",
+"km": 49.5,
+"stops": [
+[
+"kalampur",
+0.0
+],
+[
+"dhamrai",
+3.3
+],
+[
+"nabinagar",
+11.5
+],
+[
+"savar",
+19.5
+],
+[
+"hemayetpur",
+27.5
+],
+[
+"gabtoli",
+33.0
+],
+[
+"asad_gate",
+38.0
+],
+[
+"farmgate",
+40.0
+],
+[
+"shahbagh",
+43.0
+],
+[
+"press_club",
+47.0
+],
+[
+"gulistan",
+47.5
+],
+[
+"sadarghat",
+49.5
+]
+]
+},
+{
+"code": "A-393",
+"from": "Savar",
+"to": "Beraid",
+"km": 37.4,
+"stops": [
+[
+"savar",
+0.0
+],
+[
+"hemayetpur",
+6.6
+],
+[
+"gabtoli",
+14.2
+],
+[
+"technical",
+15.0
+],
+[
+"mirpur_2",
+18.2
+],
+[
+"mirpur_11",
+19.8
+],
+[
+"kalshi",
+23.6
+],
+[
+"zillur_rahman_flyover",
+25.8
+],
+[
+"sheora",
+27.8
+],
+[
+"kuril",
+28.8
+],
+[
+"nadda",
+30.1
+],
+[
+"beraid",
+37.4
+]
+]
+},
+{
+"code": "A-406",
+"from": "Ghatarchar",
+"to": "Sonargaon",
+"km": 39.4,
+"stops": [
+[
+"ghatarchar",
+0.0
+],
+[
+"bosila",
+2.8
+],
+[
+"mohammadpur",
+4.3
+],
+[
+"dhanmondi_15",
+6.3
+],
+[
+"shyamoli",
+6.8
+],
+[
+"kalabagan",
+7.3
+],
+[
+"science_lab",
+10.3
+],
+[
+"shahbagh",
+11.3
+],
+[
+"press_club",
+12.3
+],
+[
+"gulistan",
+14.3
+],
+[
+"jatrabari",
+14.8
+],
+[
+"shonir_akhra",
+19.3
+],
+[
+"rayerbag",
+20.3
+],
+[
+"kanchpur",
+27.3
+],
+[
+"madanpur",
+30.3
+],
+[
+"kawran_bazar",
+39.4
+]
+]
+},
+{
+"code": "A-408",
+"from": "Nandan Park",
+"to": "Kanchpur Bridge",
+"km": 61.15,
+"stops": [
+[
+"nandan_park",
+0.0
+],
+[
+"epz",
+9.5
+],
+[
+"nabinagar",
+13.9
+],
+[
+"savar",
+22.4
+],
+[
+"farmgate",
+42.6
+],
+[
+"shahbagh",
+44.9
+],
+[
+"paltan",
+46.7
+],
+[
+"gulistan",
+46.9
+],
+[
+"shonir_akhra",
+53.2
+],
+[
+"signboard",
+56.6
+],
+[
+"chittagong_road",
+59.4
+],
+[
+"kanchpur",
+61.2
+]
+]
+},
+{
+"code": "A-414",
+"from": "Uttara Diabari",
+"to": "Ghatarchar",
+"km": 32.1,
+"stops": [
+[
+"diabari",
+0.0
+],
+[
+"uttara_hb",
+3.0
+],
+[
+"abdullahpur",
+4.0
+],
+[
+"kamarpara",
+6.0
+],
+[
+"dhour",
+9.0
+],
+[
+"mirpur_1",
+21.3
+],
+[
+"technical",
+24.5
+],
+[
+"shyamoli",
+26.1
+],
+[
+"asad_gate",
+26.3
+],
+[
+"mohammadpur",
+27.8
+],
+[
+"bosila",
+29.3
+],
+[
+"ghatarchar",
+32.1
+]
+]
+},
+{
+"code": "A-421",
+"from": "Signboard",
+"to": "Nabinagar",
+"km": 45.3,
+"stops": [
+[
+"signboard",
+0.0
+],
+[
+"jatrabari",
+5.5
+],
+[
+"sayedabad",
+6.6
+],
+[
+"mugda",
+8.3
+],
+[
+"khilgaon_flyover",
+9.3
+],
+[
+"rajarbagh",
+11.3
+],
+[
+"moghbazar",
+13.3
+],
+[
+"banglamotor",
+14.4
+],
+[
+"farmgate",
+15.8
+],
+[
+"asad_gate",
+18.1
+],
+[
+"kallyanpur",
+20.8
+],
+[
+"gabtoli",
+22.2
+],
+[
+"savar",
+36.8
+],
+[
+"nabinagar",
+45.5
+]
+]
+},
+{
+"code": "A-422",
+"from": "Kamrangirchar (Beribadh)",
+"to": "Konabari",
+"km": 52.0,
+"stops": [
+[
+"kamrangirchar_beribadh",
+0.0
+],
+[
+"mohammadpur",
+9.2
+],
+[
+"asad_gate",
+10.6
+],
+[
+"technical",
+14.3
+],
+[
+"mirpur_1",
+16.0
+],
+[
+"diabari",
+18.4
+],
+[
+"dhour_mor",
+31.7
+],
+[
+"zirabo",
+37.4
+],
+[
+"narsinghapur",
+44.0
+],
+[
+"kashimpur",
+48.0
+],
+[
+"konabari",
+52.0
+]
+]
+},
+{
+"code": "A-424",
+"from": "Signboard",
+"to": "Dhour",
+"km": 33.0,
+"stops": [
+[
+"signboard",
+0.0
+],
+[
+"jatrabari",
+5.0
+],
+[
+"sayedabad",
+6.0
+],
+[
+"mugda",
+7.4
+],
+[
+"malibagh",
+11.1
+],
+[
+"rampura",
+13.5
+],
+[
+"badda",
+15.3
+],
+[
+"notun_bazar",
+17.4
+],
+[
+"bashundhara",
+18.8
+],
+[
+"kuril",
+20.0
+],
+[
+"khilkhet",
+21.0
+],
+[
+"airport",
+23.8
+],
+[
+"jashimuddin",
+25.0
+],
+[
+"rajlakshmi",
+25.8
+],
+[
+"uttara_hb",
+26.6
+],
+[
+"abdullahpur",
+27.5
+],
+[
+"kamarpara",
+29.7
+],
+[
+"dhour",
+33.0
+]
+]
+},
+{
+"code": "A-426",
+"from": "Kanchpur",
+"to": "Paturia",
+"km": 104.5,
+"stops": [
+[
+"kanchpur",
+0.0
+],
+[
+"jatrabari",
+14.0
+],
+[
+"palashi",
+17.0
+],
+[
+"azimpur",
+17.5
+],
+[
+"kalabagan",
+20.5
+],
+[
+"shyamoli",
+23.5
+],
+[
+"gabtoli",
+26.2
+],
+[
+"savar",
+40.2
+],
+[
+"nabinagar",
+48.7
+],
+[
+"islampur",
+51.8
+],
+[
+"kalampur",
+59.3
+],
+[
+"manikganj",
+77.2
+],
+[
+"baniajuri",
+84.3
+],
+[
+"barangail",
+90.3
+],
+[
+"uthuli",
+96.9
+],
+[
+"paturia",
+104.5
+]
+]
+},
+{
+"code": "A-429",
+"from": "Savar",
+"to": "Signboard",
+"km": 34.0,
+"stops": [
+[
+"savar",
+0.0
+],
+[
+"hemayetpur",
+7.0
+],
+[
+"gabtoli",
+14.2
+],
+[
+"shyamoli",
+16.7
+],
+[
+"asad_gate",
+18.6
+],
+[
+"farmgate",
+20.6
+],
+[
+"banglamotor",
+21.9
+],
+[
+"shahbagh",
+22.7
+],
+[
+"press_club",
+23.7
+],
+[
+"paltan",
+24.7
+],
+[
+"gulistan",
+25.4
+],
+[
+"shonir_akhra",
+30.4
+],
+[
+"signboard",
+34.0
+]
+]
+},
+{
+"code": "A-430",
+"from": "Bhawar Viti (South Keraniganj)",
+"to": "Diabari",
+"km": 35.1,
+"stops": [
+[
+"bhawar_viti_south_keraniganj",
+0.0
+],
+[
+"abdullahpur_jailkhana",
+3.9
+],
+[
+"rajendrapur",
+4.6
+],
+[
+"chunkutia_bazar",
+8.8
+],
+[
+"kadamtali",
+9.5
+],
+[
+"babubazar",
+11.2
+],
+[
+"gulistan",
+12.6
+],
+[
+"paltan",
+13.3
+],
+[
+"kakrail",
+14.1
+],
+[
+"malibagh",
+15.0
+],
+[
+"mouchak",
+15.3
+],
+[
+"rampura",
+16.9
+],
+[
+"badda",
+20.0
+],
+[
+"notun_bazar",
+21.4
+],
+[
+"kuril",
+24.1
+],
+[
+"khilkhet",
+25.9
+],
+[
+"airport",
+28.6
+],
+[
+"uttara_hb",
+31.4
+],
+[
+"diabari",
+35.1
+]
+]
+},
+{
+"code": "A-431",
+"from": "Mirpur Zoo",
+"to": "Khashiakhali Beribadh",
+"km": 53.8,
+"stops": [
+[
+"mirpur_1",
+0.0
+],
+[
+"technical",
+3.8
+],
+[
+"asad_gate",
+7.4
+],
+[
+"science_lab",
+9.9
+],
+[
+"azimpur",
+12.5
+],
+[
+"chankharpul",
+16.1
+],
+[
+"gulistan",
+17.7
+],
+[
+"nayabazar",
+18.9
+],
+[
+"babubazar",
+20.2
+],
+[
+"kadamtali",
+21.5
+],
+[
+"konakhola",
+26.3
+],
+[
+"rohitpur",
+30.5
+],
+[
+"tikorpur",
+38.6
+],
+[
+"komorganj",
+51.2
+],
+[
+"bandura",
+52.2
+],
+[
+"khashiakhali_beribadh",
+53.2
+]
+]
+},
+{
+"code": "A-432",
+"from": "Kuril Bishwa Road",
+"to": "Palashi",
+"km": 20.0,
+"stops": [
+[
+"kuril",
+0.0
+],
+[
+"notun_bazar",
+3.4
+],
+[
+"badda",
+5.5
+],
+[
+"gulshan_1",
+6.5
+],
+[
+"mohakhali",
+8.5
+],
+[
+"moghbazar",
+11.3
+],
+[
+"kawran_bazar",
+12.3
+],
+[
+"kalabagan",
+14.0
+],
+[
+"new_market",
+16.5
+],
+[
+"palashi",
+20.0
+]
+]
+},
+{
+"code": "A-436",
+"from": "Sadarghat Victoria Park",
+"to": "Baipail",
+"km": 39.8,
+"stops": [
+[
+"sadarghat",
+0.0
+],
+[
+"gulistan",
+2.6
+],
+[
+"kakrail",
+4.0
+],
+[
+"malibagh",
+4.7
+],
+[
+"mouchak",
+5.1
+],
+[
+"rampura",
+7.9
+],
+[
+"kuril",
+14.0
+],
+[
+"airport",
+18.6
+],
+[
+"abdullahpur",
+22.1
+],
+[
+"dhour",
+27.7
+],
+[
+"zirabo",
+33.0
+],
+[
+"fantasy_kingdom",
+37.3
+],
+[
+"baipail",
+39.8
+]
+]
+},
+{
+"code": "A-439",
+"from": "Khilgaon Khidma Hospital",
+"to": "Ghatarchar",
+"km": 20.0,
+"stops": [
+[
+"khilgaon_khidma_hospital",
+0.0
+],
+[
+"khilgaon_railgate",
+2.5
+],
+[
+"mugda",
+4.0
+],
+[
+"kamalapur",
+5.5
+],
+[
+"motijheel",
+6.5
+],
+[
+"gulistan",
+7.8
+],
+[
+"shahbagh",
+10.4
+],
+[
+"science_lab",
+11.9
+],
+[
+"dhanmondi_15",
+13.1
+],
+[
+"mohammadpur",
+15.7
+],
+[
+"bosila",
+17.2
+],
+[
+"ghatarchar",
+20.0
+]
+]
+},
+{
+"code": "A-441",
+"from": "Nandan Park",
+"to": "Narayanganj Chashara Hat",
+"km": 65.4,
+"stops": [
+[
+"nandan_park",
+0.0
+],
+[
+"zirani",
+4.5
+],
+[
+"nabinagar",
+14.1
+],
+[
+"savar",
+22.5
+],
+[
+"gabtoli",
+36.9
+],
+[
+"new_market",
+44.5
+],
+[
+"azimpur",
+45.3
+],
+[
+"bakshibazar",
+46.7
+],
+[
+"chankharpul",
+47.4
+],
+[
+"signboard",
+56.7
+],
+[
+"narayanganj",
+65.4
+]
+]
+},
+{
+"code": "A-453",
+"from": "Nabinagar",
+"to": "Mawa Ghat",
+"km": 72.5,
+"stops": [
+[
+"nabinagar",
+0.0
+],
+[
+"savar",
+8.2
+],
+[
+"hemayetpur",
+14.8
+],
+[
+"gabtoli",
+22.3
+],
+[
+"asad_gate",
+27.3
+],
+[
+"farmgate",
+28.8
+],
+[
+"shahbagh",
+31.3
+],
+[
+"gulistan",
+33.7
+],
+[
+"babubazar",
+35.7
+],
+[
+"bejgaon_chourasta",
+61.6
+],
+[
+"mawa_ghat",
+72.5
+]
+]
+},
+{
+"code": "A-458",
+"from": "Mirpur-12",
+"to": "Motijheel",
+"km": 15.3,
+"stops": [
+[
+"mirpur_12",
+0.0
+],
+[
+"mirpur_11",
+1.1
+],
+[
+"mirpur_10",
+2.5
+],
+[
+"kazipara",
+3.7
+],
+[
+"shewrapara",
+4.5
+],
+[
+"bijoy_sarani",
+8.0
+],
+[
+"farmgate",
+8.7
+],
+[
+"shahbagh",
+10.8
+],
+[
+"press_club",
+12.8
+],
+[
+"gulistan",
+13.6
+],
+[
+"motijheel",
+15.3
+]
+]
+},
+{
+"code": "A-459",
+"from": "Manikdi (ECB Mor)",
+"to": "Azimpur",
+"km": 15.3,
+"stops": [
+[
+"ecb_chattar",
+0.0
+],
+[
+"kalshi",
+1.1
+],
+[
+"mirpur_11",
+3.1
+],
+[
+"mirpur_10",
+4.2
+],
+[
+"kazipara",
+5.3
+],
+[
+"shewrapara",
+6.2
+],
+[
+"agargaon",
+7.8
+],
+[
+"shyamoli",
+9.3
+],
+[
+"college_gate",
+9.8
+],
+[
+"shukrabad",
+11.9
+],
+[
+"new_market",
+14.1
+],
+[
+"azimpur",
+15.3
+]
+]
+}
+]
+}
